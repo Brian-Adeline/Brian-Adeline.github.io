@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>文齊與宜君的花園手帳</title>
+<meta name="claude:search" content="A mobile-first electronic engagement invitation in Traditional Chinese that combines a watercolour garden with a paper planner (手帳). Guests open a linen notebook painted with grass and daisies; inside, pencil drawings of the couple bleed into colour, and the countdown, calendar, day schedule, directions and a pocket of stickers sit among washi tape, vines and handwriting. Also called 電子喜帖.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#56744c">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Covered+By+Your+Grace&family=Imperial+Script&family=LXGW+WenKai+TC:wght@400;700&display=swap">
+<link rel="preload" as="font" type="font/woff2" href="font/hand.woff2" crossorigin>
+<style>
+@font-face{font-family:TechoHand;src:url(font/hand.woff2) format("woff2");font-display:block;unicode-range:U+20-2B,U+2D,U+2F,U+3B-7E,U+2013,U+3000-FFEF}
+@property --g{syntax:"<percentage>";inherits:false;initial-value:0%}
+:root{--green:#56744c;--ink:#2b4027;--soft:#50644a;--pap:#fdfcf6;--butter:#fdf3cd;--meadow:#e6eed7;--red:#c4543f;--tab:30px;
+  --hand:TechoHand,"Covered By Your Grace","LXGW WenKai TC","Kaiti TC",cursive;--txt:"LXGW WenKai TC","Kaiti TC","BiauKai",serif;--scr:"Imperial Script","Snell Roundhand",cursive}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;background:var(--green) url(img/linen-green.webp)}
+body{margin:0;color-scheme:light;color:var(--ink);font:18px/1.8 var(--txt);overflow-x:clip}
+h1,h2,h3,p,figure,ul{margin:0;padding:0}
+img{display:block;max-width:100%;height:auto;user-select:none;-webkit-user-select:none}
+a{color:inherit}
+h2{font:400 clamp(46px,13vw,84px)/1.14 var(--hand);-webkit-text-stroke:.022em}
+:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+.ln{display:inline-block;white-space:nowrap}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:50px;padding:8px 20px;border:2px solid var(--ink);border-radius:25px 22px 26px 21px/23px 26px 22px 25px;background:none;color:var(--ink);font:700 17px/1.3 var(--txt);text-decoration:none;cursor:pointer}
+.btn.full{background:#3f6634;border-color:#3f6634;color:#fff}
+.btn:active{transform:scale(.96)}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:20px}
+
+/* 內頁 */
+main{width:min(1080px,100%);margin:0 auto;padding-right:var(--tab);position:relative}
+section{position:relative;padding:64px 20px 76px 34px;border-radius:0 16px 16px 0;margin-bottom:5px;box-shadow:3px 2px 7px #1a2c1566;background-color:#fffffb;overflow:clip}
+section::before{content:"";position:absolute;z-index:5;inset:0 auto 0 8px;width:11px;background:radial-gradient(circle at 50% 50%,#4b6742 0 5px,#0000 5.6px) 0 14px/11px 38px}
+.dots{background-image:radial-gradient(#a9bb9b 1px,#0000 1.5px);background-size:19px 19px}
+.grid{background-image:linear-gradient(#d8b85640 1px,#0000 1px),linear-gradient(90deg,#d8b85640 1px,#0000 1px);background-size:19px 19px}
+.in{max-width:900px;margin:0 auto;position:relative;z-index:1}
+
+/* 索引標籤：用水彩刷出來的顏色 */
+nav{position:fixed;z-index:3;top:50%;transform:translateY(-50%);right:max(0px,50vw - 540px);display:grid;gap:5px}
+nav a{width:calc(var(--tab) + 1px);height:74px;display:grid;place-items:center;writing-mode:vertical-rl;text-decoration:none;font:700 17px/1 var(--txt);letter-spacing:.06em;border-radius:0 9px 9px 0;background:radial-gradient(ellipse at 30% 20%,#ffffff8c,#fff0 60%),radial-gradient(ellipse at 80% 90%,#0000 55%,#3f663426),var(--c);box-shadow:2px 2px 4px #1a2c1566}
+nav a.on{text-decoration:underline;text-underline-offset:3px;text-decoration-thickness:2px}
+
+/* 紙膠帶 */
+.tape{position:absolute;z-index:2;width:116px;height:31px;opacity:.9;clip-path:polygon(0 0,3% 17%,0 34%,3% 50%,0 67%,3% 84%,0 100%,100% 100%,97% 84%,100% 67%,97% 50%,100% 34%,97% 17%,100% 0);transform:rotate(var(--r,0deg));transform-origin:0 50%}
+.t1{background:repeating-linear-gradient(90deg,#8fb07870 0 8px,#0000 8px 16px),repeating-linear-gradient(0deg,#8fb07870 0 8px,#0000 8px 16px),#edf3de}
+.t2{background:repeating-linear-gradient(115deg,#fffdf4 0 5px,#eeb2a0 5px 15px)}
+.t3{background:radial-gradient(#fff 2.4px,#0000 3px) 0 0/13px 13px,radial-gradient(#fff 2.4px,#0000 3px) 6.5px 6.5px/13px 13px,#9dba86}
+.t4{background:repeating-linear-gradient(90deg,#dcaf3c 0 3px,#0000 3px 12px),#fbeab2}
+
+/* 貼進來的水彩紙 */
+.sheet{position:relative;background:var(--pap);padding:7px;box-shadow:0 1px 2px #2b402733,0 8px 18px #2b402733;transform:rotate(var(--r,0deg));cursor:pointer}
+.sheet .w{position:relative;overflow:hidden}
+.sheet canvas,.sheet img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.gl .sheet img{opacity:0}
+.cap{font-size:16px;color:var(--soft);margin-top:12px;text-align:right;visibility:hidden}.fx.gl .cap{visibility:visible}
+.fl{position:absolute;pointer-events:none;transform:rotate(var(--r,0deg));transform-origin:50% 100%}
+.hl{background:linear-gradient(100deg,#ffe48a00,#ffe48a 3%,#ffdf75 60%,#ffe48a 97%,#ffe48a00) 0 88%/100% 40% no-repeat}
+.turf{position:absolute;left:50%;bottom:-3px;width:max(104%,760px);transform:translateX(-50%);pointer-events:none}
+.turf img{width:100%;transform-origin:50% 100%}
+.turf .b{position:absolute;inset:auto 0 0}
+
+/* 敬邀 */
+#hi{padding-top:38px;padding-bottom:172px}
+#hi .sheet{--r:-1.3deg;margin:0 0 0 -4px}
+#hi .w{aspect-ratio:4/5.5}
+#hi .sheet img{object-position:50% 78%}
+h1{font:400 clamp(54px,16.4vw,118px)/1.12 var(--hand);-webkit-text-stroke:.024em;margin-top:20px}
+h1 .en{display:block;font:400 .74em/1.25 var(--scr);color:#3f6634;-webkit-text-stroke:0}
+.body p+p{margin-top:.9em}
+#hi .body{margin-top:16px;max-width:25em}
+
+/* 我們 */
+#us{background-color:var(--butter)}
+#us .sheet{--r:1.3deg;margin:28px -6px 0 0}
+#us .w{aspect-ratio:4/3.06}
+.line{position:relative;margin-top:30px;padding:10px 0 10px 84px;display:grid;gap:34px}
+.vine{position:absolute;object-fit:fill;max-width:none;--v:100%;-webkit-mask:linear-gradient(#000 calc(var(--v) - 12%),#0000 var(--v));mask:linear-gradient(#000 calc(var(--v) - 12%),#0000 var(--v))}
+.line .vine{left:0;top:0;width:66px;height:100%}
+.line b{display:block;font:400 clamp(40px,11.4vw,68px)/1.05 var(--hand);-webkit-text-stroke:.022em}
+.line .mid b{display:inline;font-size:clamp(62px,18vw,116px);color:#3f6634}
+.line .mid{font-size:21px;white-space:nowrap}
+
+/* 日期 */
+.top{display:grid;gap:34px}
+.tear{position:relative;width:min(310px,88%);margin:30px auto 0;background:var(--pap);box-shadow:0 1px 2px #2b402733,3px 5px 0 -1px #eef1e4,4px 6px 2px -1px #2b402740,0 12px 22px #2b402733;text-align:center;--r:-2deg;transform:rotate(-2deg)}
+.tear h3{font:700 23px/1.3 var(--txt);padding:26px 6px 0}
+.leafs{position:relative;perspective:700px}
+.num{font:400 138px/1 var(--hand);-webkit-text-stroke:.026em;background:url(img/wash-green.webp) 50% 50%/auto 100% no-repeat var(--pap);height:212px;padding-top:40px}
+.fly{position:absolute;inset:0;transform-origin:20% 0;z-index:3;box-shadow:0 8px 16px #2b402733}
+.tear .d{font:700 22px/1.3 var(--txt);padding-bottom:16px}
+.hms{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));max-width:400px;margin:30px auto 0;text-align:center}
+.hms p{position:relative;line-height:1.15;padding:20px 0 18px}
+.hms i{position:absolute;inset:-4px 0;background:url(img/wash-sage.webp) center/contain no-repeat;opacity:.85}
+.hms p:last-child i{background-image:url(img/wash-gold.webp);opacity:1}
+.hms b{display:block;font:400 50px/1 var(--hand);-webkit-text-stroke:.03em}
+.hms b,.hms span{position:relative}
+.cal{position:relative}
+.cal h3{font:400 42px/1.2 var(--hand);-webkit-text-stroke:.02em}
+table{width:100%;border-collapse:collapse;table-layout:fixed;background:#fffffbf0;margin-top:8px}
+th{font:700 16px/1 var(--txt);background:#dbe7c9;padding:10px 0}
+td{border:1.5px solid #a3b794;height:clamp(54px,14.6vw,92px);vertical-align:top;padding:4px 0 0 6px;font:400 25px/1 var(--hand);-webkit-text-stroke:.4px;position:relative}
+td.hol{color:var(--red)}
+td.big{padding:0;text-align:center;vertical-align:middle;background:#fff3c0;font-size:27px}
+td.big small{display:block;font:700 clamp(13px,3.7vw,20px)/1.1 var(--txt);-webkit-text-stroke:0;margin-top:1px}
+td .ring{position:absolute;width:190%;max-width:none;left:-45%;top:50%;translate:0 -50%;z-index:1}
+.cal .bear{position:absolute;width:82px;right:-4px;top:-38px;z-index:2}
+.note:not(:empty){margin-top:12px;font-size:16px;line-height:1.55}
+
+/* 當日流程：卡片貼在藤蔓旁 */
+#day{background-color:var(--meadow);background-image:linear-gradient(#9db48a66 1px,#0000 1px);background-size:100% 34px}
+.sch{position:relative;margin-top:30px;padding-left:72px;display:grid;gap:30px}
+.sch .vine{left:-6px;top:-14px;width:76px;height:calc(100% + 40px)}
+.ev{position:relative;padding:15px 18px 17px;background:var(--pap);box-shadow:1px 3px 8px #2b40272e;min-height:150px;--r:-.7deg;transform:rotate(var(--r))}
+.ev.b{--r:.8deg}
+.ev .bud{position:absolute;left:-70px;top:38px;width:58px;max-width:none}
+.ev time{display:block;font:400 clamp(44px,12.6vw,62px)/1 var(--hand);-webkit-text-stroke:.024em;color:#3f6634}
+.ev h3{font:400 clamp(35px,10vw,52px)/1.15 var(--hand);-webkit-text-stroke:.022em}
+.ev p{font-size:19px;line-height:1.45;margin-top:2px}
+.ev .ic{position:absolute;right:8px;bottom:8px;width:70px}
+.ev.b .ic{width:66px;bottom:auto;top:30px;right:14px}
+.hint{margin-top:16px}
+
+/* 交通：行李牌掛在樹枝上 */
+#where{padding-top:118px}
+.bough{position:absolute;top:-6px;right:-10px;width:min(108%,620px);transform-origin:100% 0}
+.bough img{width:100%;transform:scaleX(-1)}
+.hang{position:relative;margin-top:26px;transform-origin:calc(100% - 46px) -130px}
+.cord{position:absolute;right:45px;top:-134px;width:2.5px;height:160px;background:linear-gradient(90deg,#b58a3c,#8a6425);z-index:1}
+.hang{filter:drop-shadow(0 2px 1px #2b402730) drop-shadow(0 8px 9px #2b40272b)}
+.tag{position:relative;background:#f6ead0;padding:34px 20px 24px;clip-path:polygon(0 0,calc(100% - 46px) 0,100% 46px,100% 100%,0 100%)}
+.tag::after{content:"";position:absolute;right:35px;top:16px;width:22px;height:22px;border-radius:50%;background:#fffffb;border:5px solid #c99d4a}
+.hang .tag h3{font:400 clamp(44px,13vw,70px)/1.15 var(--hand);-webkit-text-stroke:.022em}
+.todo{margin-top:42px;display:grid;gap:6px}
+.todo h3{font:400 40px/1.2 var(--hand);-webkit-text-stroke:.02em;margin-bottom:8px}
+.todo button{all:unset;box-sizing:border-box;cursor:pointer;display:grid;grid-template-columns:34px minmax(0,1fr);gap:12px;padding:9px 0;width:100%}
+.todo button:focus-visible{outline:3px solid var(--red)}
+.todo svg{width:32px;overflow:visible;margin-top:2px;fill:none;stroke:var(--ink);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.todo .tick{stroke:#5d9142;stroke-width:4;stroke-dasharray:40;stroke-dashoffset:40;transition:stroke-dashoffset .35s}
+.todo [aria-pressed=true] .tick{stroke-dashoffset:0}
+.todo b{display:block;font-size:21px;line-height:1.5}
+
+/* 封底口袋 */
+#bye{padding:48px 0 0;min-height:min(880px,100svh);display:flex;flex-direction:column}
+#bye h2{font-size:clamp(52px,15.5vw,84px);line-height:1.1}
+#bye .hd{padding:0 20px 0 34px;text-align:center;position:relative;z-index:1}
+#bye .hd p{margin-top:8px}
+.desk{position:relative;height:clamp(460px,126vw,620px);width:100%;margin:auto 0 0}
+.desk>img{position:absolute;cursor:grab;touch-action:pan-y}
+.desk>img.s{touch-action:none}
+.desk>img.hold{cursor:grabbing;filter:drop-shadow(0 16px 12px #2b402755);z-index:9!important}
+.desk .turf{bottom:122px;width:max(104%,560px);z-index:3}
+.desk .glow{position:absolute;left:50%;top:-2%;width:min(104%,560px);max-width:none;translate:-50% 0;pointer-events:none;opacity:.75}
+.pocket{position:absolute;inset:auto 0 0 0;height:172px;z-index:4;background:url(img/linen-cream.webp);box-shadow:0 -3px 9px #1a2c1540;pointer-events:none;display:grid;place-items:end center;padding:0 16px 20px 30px;text-align:center}
+.pocket::before{content:"";position:absolute;inset:9px 10px 9px 24px;border:1.5px dashed #8aa277;border-top:0}
+.pocket p{font:400 clamp(42px,12vw,64px)/1.2 var(--scr);color:#3f6634}
+
+/* 封面 */
+#cover{position:fixed;inset:0;z-index:10;display:none;perspective:1900px;cursor:pointer}
+.shut #cover{display:block}
+.shut,.shut body{overflow:hidden;height:100%}
+#book{position:absolute;inset:0;transform-origin:0 50%;background:url(img/linen-cream.webp);overflow:hidden;box-shadow:12px 0 40px #1a2c1580}
+#book::before{content:"";position:absolute;inset:0 auto 0 0;width:30px;background:linear-gradient(90deg,#1a2c1566,#1a2c1510 60%,#fff3 88%,#1a2c1544),url(img/linen-green.webp);z-index:3;box-shadow:1px 0 2px #1a2c1540}
+#cover .t{position:absolute;left:44px;right:56px;top:max(20px,3.4svh);z-index:2}
+#cover .big{font:400 min(17.4vw,10.6svh)/1.04 var(--hand);-webkit-text-stroke:.026em;white-space:nowrap}
+#cover .lab{display:inline-block;margin-top:1.4svh;background:#fffef8;padding:5px 20px 6px;font:400 min(11.2vw,6.2svh)/1.25 var(--hand);-webkit-text-stroke:.02em;transform:rotate(-2deg);white-space:nowrap;box-shadow:0 2px 5px #1a2c1540}
+#cover .dt{font:400 min(9.6vw,5.4svh)/1.2 var(--hand);-webkit-text-stroke:.02em;margin-top:1.5svh}
+#cover .halo{position:absolute;left:calc(50% + 2px);translate:-50% 0;bottom:max(104px,13svh);width:auto;height:min(54svh,104vw);max-width:none;mix-blend-mode:multiply}
+#cover .cp{position:absolute;width:auto;height:min(50svh,94vw);max-width:none;left:calc(50% + 2px);bottom:max(92px,11.5svh);--r:-1.5deg;--x:-50%;transform:translateX(-50%) rotate(-1.5deg);z-index:1}
+#cover .st{position:absolute;z-index:3;--r:0deg;transform:rotate(var(--r))}
+#cover .turf{bottom:-6px;width:max(104%,800px);z-index:2;mix-blend-mode:multiply}
+#strap{position:absolute;top:-3%;bottom:-3%;right:22px;width:22px;z-index:4;background:repeating-linear-gradient(90deg,#54794a 0 2px,#6f9562 2px 5px);box-shadow:3px 0 6px #1a2c1555,-1px 0 3px #1a2c1533}
+#open{position:absolute;z-index:5;left:50%;bottom:max(20px,3.2svh);transform:translateX(-50%);min-width:204px;min-height:58px;font-size:22px;background:#ffe08a;border:0;border-radius:3px;box-shadow:0 4px 10px #1a2c1555}
+
+/* 特效 */
+#sky{position:fixed;inset:0;width:100%;height:100%;z-index:6;pointer-events:none}
+.shut #sky{z-index:11}
+.dab{position:fixed;z-index:6;width:150px;height:150px;margin:-75px;pointer-events:none;background:center/contain no-repeat;mix-blend-mode:multiply}
+.fx.shut:not(.go) #cover .cp{animation:stick .6s cubic-bezier(.2,1.5,.4,1) .75s both}
+.fx.shut:not(.go) #cover .st{animation:stick .55s cubic-bezier(.2,1.5,.4,1) var(--d,1s) both}
+@keyframes stick{from{opacity:0;transform:translate(var(--x,0),-34px) scale(1.5) rotate(calc(var(--r,0deg) + 13deg))}60%{opacity:1}to{opacity:1;transform:translate(var(--x,0),0) rotate(var(--r,0deg))}}
+.fx #cover .big span{display:inline-block;animation:pen .42s ease-out calc(.1s + var(--i)*.15s) both}
+@keyframes pen{from{clip-path:inset(-10% 100% -10% 0)}to{clip-path:inset(-10% -10% -10% -5%)}}
+.fx #cover .halo{animation:bleed 2.4s cubic-bezier(.2,.7,.3,1) .2s both}
+@keyframes bleed{from{transform:scale(.25) rotate(-40deg);opacity:0;filter:blur(8px)}to{transform:none;opacity:1;filter:none}}
+.fx #cover .turf{animation:grow 1.6s cubic-bezier(.15,.8,.2,1) .5s both}
+@keyframes grow{from{translate:0 105%}to{translate:0 0}}
+.fx.shut:not(.go) #open{animation:call 1.5s ease-in-out 1.6s infinite}
+@keyframes call{50%{transform:translateX(-50%) rotate(-2.5deg) scale(1.07)}}
+.go #open{opacity:0;transition:opacity .2s}
+.go #strap{animation:snap .75s cubic-bezier(.5,-.6,.8,.6) both}
+@keyframes snap{30%{transform:translateX(-26px) scaleX(1.25)}to{transform:translateX(190px) rotate(7deg)}}
+.go #book{animation:flip 1.35s cubic-bezier(.55,.05,.35,1) .5s both}
+@keyframes flip{to{transform:rotateY(-112deg)}}
+.go main{animation:near 1.4s ease-out .5s both}
+@keyframes near{from{transform:scale(.95)}to{transform:none}}
+
+.fx .turf img,.fx .sw{animation:wind 5.2s ease-in-out infinite alternate}
+.fx .turf .b{animation-duration:3.9s;animation-direction:alternate-reverse}
+@keyframes wind{from{transform:skewX(-3.2deg)}50%{transform:skewX(1.2deg)}to{transform:skewX(4deg) scaleY(1.02)}}
+.fx .rv.tape{transform:rotate(var(--r,0deg)) scaleX(0);transition:transform .5s cubic-bezier(.3,.8,.3,1) var(--d,.45s)}
+.fx .rv.tape.see{transform:rotate(var(--r,0deg))}
+.fx .rv.sheet,.fx .rv.tear,.fx .rv.ev,.fx .rv.stk{opacity:0}
+.fx .rv.sheet.see,.fx .rv.tear.see,.fx .rv.ev.see{animation:put .62s cubic-bezier(.2,1.25,.4,1) both}
+@keyframes put{from{opacity:0;transform:translateY(46px) rotate(calc(var(--r,0deg) + 7deg)) scale(1.1)}to{opacity:1;transform:rotate(var(--r,0deg))}}
+.fx .rv.stk.see{animation:stick .55s cubic-bezier(.2,1.5,.4,1) var(--d,.5s) both}
+.fx .rv .wr{display:inline-block;clip-path:inset(-15% 100% -15% 0)}
+.fx .rv.see .wr{clip-path:inset(-15% -6% -15% -6%);transition:clip-path .85s ease-in-out var(--d,.1s)}
+.fx .hl.rv{background-size:0 40%}
+.fx .hl.see{background-size:100% 40%;transition:background-size .8s ease-in-out .35s}
+.fx .gr{--g:0%;-webkit-mask:radial-gradient(circle farthest-corner,#000 calc(var(--g) - 16%),#0000 var(--g));mask:radial-gradient(circle farthest-corner,#000 calc(var(--g) - 16%),#0000 var(--g));transition:--g 2.4s cubic-bezier(.3,.1,.3,1) var(--d,0s)}
+.fx .see .gr,.fx .gr.see{--g:118%}
+.fx td .ring{scale:0;rotate:-160deg;transition:scale 1.1s cubic-bezier(.3,1.4,.5,1) .7s,rotate 1.4s cubic-bezier(.2,.9,.3,1) .7s}
+.fx .cal.see td .ring{scale:1;rotate:0deg}
+.fx .bud{scale:0;rotate:-120deg;transition:scale 1s cubic-bezier(.3,1.5,.5,1) .35s,rotate 1.2s cubic-bezier(.2,.9,.3,1) .35s}
+.fx .see .bud{scale:1;rotate:0deg}
+.fx .fl{animation:sway var(--t,5s) ease-in-out infinite alternate}
+@keyframes sway{from{transform:rotate(calc(var(--r,0deg) - 3.5deg))}to{transform:rotate(calc(var(--r,0deg) + 3.5deg))}}
+.fx .bough{animation:bough 6s ease-in-out infinite alternate}
+@keyframes bough{from{transform:rotate(-1.4deg)}to{transform:rotate(1.6deg)}}
+.fx .hang{animation:hang 3.4s ease-in-out infinite alternate}
+@keyframes hang{from{transform:rotate(-1.1deg)}to{transform:rotate(1.1deg)}}
+.fx .glow{animation:tide 9s ease-in-out infinite alternate}
+@keyframes tide{from{transform:scale(.95) rotate(-4deg)}to{transform:scale(1.04) rotate(5deg)}}
+.fx .desk.see>img:not(.mv):not(.glow){animation:stick .6s cubic-bezier(.2,1.5,.4,1) var(--d,0s) both}
+.fx .desk:not(.see)>img{opacity:0}
+.boing{animation:boing .5s!important}
+@keyframes boing{0%,100%{transform:rotate(var(--r,0deg))}30%{transform:rotate(calc(var(--r,0deg) - 9deg)) scale(1.14)}65%{transform:rotate(calc(var(--r,0deg) + 6deg)) scale(.96)}}
+
+@media(min-width:760px){
+  :root{--tab:44px}nav a{height:96px;font-size:20px}
+  section{padding:84px 56px 96px 76px}section::before{left:20px}
+  body{font-size:20px}
+  #hi .in{display:grid;grid-template-columns:1.02fr 1fr;gap:54px;align-items:center}#hi{padding-block:64px 200px}#hi .sheet{margin:0}
+  h1{font-size:clamp(70px,9.4vw,104px);margin:0}
+  #us .in{display:grid;grid-template-columns:1.25fr 1fr;gap:20px 50px;align-items:center}#us h2{grid-column:span 2}#us figure{margin-top:0}
+  .line{padding-left:110px;margin-top:0}.line .vine{width:84px}.line b{font-size:56px}.line .mid b{font-size:88px}
+  .top{grid-template-columns:330px minmax(0,1fr);gap:60px;align-items:start;margin-top:36px}.tear{margin-top:0;width:100%}
+  .sch{padding-left:130px;max-width:760px}.sch .vine{width:96px;left:10px}.ev{padding:22px 30px}.ev .bud{left:-112px;width:78px}.ev .ic{width:110px;right:22px}
+  #where{padding-top:170px}#where .in{display:grid;align-items:start;grid-template-columns:1.1fr 1fr;gap:20px 56px}#where h2{grid-column:span 2}.todo{margin-top:20px}.cord{height:330px;top:-304px}.hang{transform-origin:calc(100% - 46px) -300px}.bough{width:700px}
+  #bye{padding:70px 0 0;min-height:0}.desk{height:660px}
+  #cover{background:#cfdcb6}
+  #book{inset:3svh auto 3svh 50%;width:min(600px,64svh);margin-left:calc(min(600px,64svh)/-2);border-radius:6px 18px 18px 6px}
+  #cover .big{font-size:min(100px,10.6svh)}#cover .lab{font-size:min(46px,5svh)}#cover .dt{font-size:min(42px,4.6svh)}
+  #cover .cp{height:min(50svh,500px);bottom:11svh}#cover .halo{height:min(54svh,540px)}
+  .go #cover{background:#cfdcb600;transition:background .9s .5s}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
+</style>
+<script>{const c=document.documentElement.classList;if(!matchMedia('(prefers-reduced-motion:reduce)').matches)c.add('fx');if(!location.hash)c.add('shut')}</script>
+</head>
+<body>
+<canvas id="sky" aria-hidden="true"></canvas>
+
+<div id="cover"><div id="book">
+  <div class="t">
+    <p class="big" aria-label="我們訂婚了"><span aria-hidden="true" style="--i:0">我</span><span aria-hidden="true" style="--i:1">們</span><span aria-hidden="true" style="--i:2">訂</span><span aria-hidden="true" style="--i:3">婚</span><span aria-hidden="true" style="--i:4">了</span></p>
+    <p class="lab">文齊 &amp; 宜君</p>
+    <p class="dt">2027.2.28 台中</p>
+  </div>
+  <img class="halo" src="img/wash-green.webp" alt="">
+  <img class="cp" src="img/couple.webp" width="864" height="940" alt="插畫貼紙，文齊拿著白色花束，看著穿白紗的宜君">
+  <div class="turf" aria-hidden="true"><img src="img/grass-a.webp" alt=""><img class="b" src="img/grass-b.webp" alt=""></div>
+  <img class="st" src="img/bear.webp" alt="小熊貼紙" style="width:min(21vw,108px);left:38px;bottom:max(84px,10.4svh);--r:-9deg;--d:1.3s">
+  <img class="st" src="img/pig.webp" alt="小豬貼紙" style="width:min(18vw,92px);right:54px;bottom:max(80px,10svh);--r:10deg;--d:1.45s">
+  <img class="st" src="img/lav.webp" alt="" style="width:min(23vw,120px);right:50px;top:max(150px,18svh);--r:16deg;--d:.35s">
+  <img class="st" src="img/daisy.webp" alt="" style="width:min(19vw,100px);right:min(25vw,130px);top:max(200px,29svh);--r:-10deg;--d:.5s">
+  <div id="strap"></div>
+  <button class="btn" id="open" type="button">翻開手帳</button>
+</div></div>
+
+<nav aria-label="手帳索引">
+  <a href="#hi" style="--c:#fbfaf0">邀請</a><a href="#us" style="--c:#f8dd86">我們</a><a href="#feb" style="--c:#f2c0ae">日期</a><a href="#day" style="--c:#b9d09d">流程</a><a href="#where" style="--c:#dfe7c4">交通</a>
+</nav>
+
+<main>
+<section id="hi" class="dots"><div class="in">
+  <div><figure class="sheet rv" id="s1"><i class="tape t2 rv" style="left:-16px;top:-4px;--r:-24deg" aria-hidden="true"></i><i class="tape t1 rv" style="right:-20px;top:-4px;--r:19deg;--d:.65s" aria-hidden="true"></i><div class="w"><img src="img/tree.webp" alt="水彩插畫，兩人站在大樹下，文齊拿著花看著宜君"><canvas id="c1" aria-hidden="true"></canvas></div></figure>
+  <p class="cap">點一下畫，可以重新上色</p></div>
+  <div>
+    <h1 class="rv"><span class="ln wr">文齊 &amp; 宜君</span><span class="en"><span class="wr ln" style="--d:.6s" lang="en">Brian &amp; Adeline</span></span></h1>
+    <div class="body">
+      <p>我們在手帳裡種了一座花園，也圈起了一個日子。<span class="ln hl rv">2027 年 2 月 28 日，</span><span class="ln hl rv">我們要訂婚了。</span></p>
+      <p>誠摯邀請你來台中觀禮、入席，和我們一起度過這一天。</p>
+    </div>
+  </div>
+</div><div class="turf" aria-hidden="true"><img src="img/grass-a.webp" alt=""><img class="b" src="img/grass-b.webp" alt=""></div></section>
+
+<section id="us" class="grid"><div class="in">
+  <h2 class="rv"><span class="ln wr">從聖誕節</span><span class="ln wr" style="--d:.6s">到二二八</span></h2>
+  <figure class="sheet rv" id="s2"><i class="tape t3 rv" style="left:50%;margin-left:-58px;top:-15px;--r:-3deg" aria-hidden="true"></i><div class="w"><img src="img/lawn.webp" alt="水彩插畫，兩人在草地上，中間的牌子寫著 2022.12.25 Brian &amp; Adeline，旁邊坐著小熊和小豬"><canvas id="c2" aria-hidden="true"></canvas></div></figure>
+  <div class="line rv"><img class="vine" src="img/vine.webp" alt="">
+    <p><b>2022.12.25</b>我們在一起</p>
+    <p class="mid">過了 <b id="nd">1,526</b> 天</p>
+    <p><b>2027.2.28</b>我們訂婚</p>
+  </div>
+</div><img class="fl" src="img/daisy.webp" alt="" style="width:88px;right:-8px;top:-8px;--r:10deg;transform-origin:50% 50%"></section>
+
+<section id="feb" class="dots"><div class="in">
+  <h2 class="rv"><span class="wr">這天先空下來</span></h2>
+  <div class="top">
+    <div>
+      <div class="tear rv" data-t><i class="tape t4 rv" style="left:50%;margin-left:-58px;top:-17px;--r:2deg" aria-hidden="true"></i><h3 id="dt">距離訂婚還有</h3><div class="leafs"><p class="num" id="cd">–</p></div><p class="d">天</p></div>
+      <div class="hms rv" data-t role="timer" aria-labelledby="dt"><p><i class="gr"></i><b id="ch">–</b><span>時</span></p><p><i class="gr" style="--d:.25s"></i><b id="cm">–</b><span>分</span></p><p><i id="drop"></i><b id="cs">–</b><span>秒</span></p></div>
+      <p id="over" class="body" hidden></p>
+    </div>
+    <div>
+      <div class="cal rv"><h3>2027 年 2 月</h3><img class="bear stk rv" src="img/bear.webp" alt="" style="--r:8deg;--d:1.3s">
+      <table aria-label="2027 年 2 月"><thead><tr><th>一</th><th>二</th><th>三</th><th>四</th><th>五</th><th>六</th><th>日</th></tr></thead><tbody id="tb"></tbody></table></div>
+      <p class="hint">2 月 28 日是星期日。</p>
+      <div class="acts"><a class="btn full" id="gcal" target="_blank" rel="noopener" href="#feb">加入 Google 日曆</a><button class="btn" id="ics" type="button">加入 Apple 行事曆</button></div>
+      <p class="note" id="icsnote" role="status"></p>
+    </div>
+  </div>
+</div></section>
+
+<section id="day"><div class="in">
+  <h2 class="rv"><span class="wr">當日行程</span></h2>
+  <div class="sch"><img class="vine" src="img/vine.webp" alt="">
+    <div class="ev a rv"><i class="tape t2 rv" style="right:-22px;top:-13px;width:88px;--r:14deg" aria-hidden="true"></i><img class="bud" src="img/flower.webp" alt=""><time datetime="2027-02-28T10:00+08:00">10:00</time><h3>觀禮儀式</h3><p>7 樓 香港廳</p><img class="ic" src="img/daisy.webp" alt=""></div>
+    <div class="ev b rv"><i class="tape t3 rv" style="right:-22px;top:-13px;width:88px;--r:-9deg" aria-hidden="true"></i><img class="bud" src="img/flower.webp" alt=""><time datetime="2027-02-28T11:00+08:00">11:00</time><h3>迎賓</h3><p>11:00 到 12:00</p><img class="ic" src="img/bear.webp" alt=""></div>
+    <div class="ev c rv"><i class="tape t4 rv" style="right:-22px;top:-13px;width:88px;--r:12deg" aria-hidden="true"></i><img class="bud" src="img/flower.webp" alt=""><time datetime="2027-02-28T12:00+08:00">12:00</time><h3>午宴開始</h3><p>7 樓 台灣廳</p><img class="ic" src="img/pig.webp" alt=""></div>
+  </div>
+  <p class="hint">兩個廳都在台中林酒店 7 樓。</p>
+</div></section>
+
+<section id="where" class="dots"><div class="bough"><img src="img/branch.webp" alt=""></div><div class="in">
+  <h2 class="rv"><span class="wr">怎麼來</span></h2>
+  <div class="hang"><div class="tag">
+    <h3>台中林酒店</h3><p>台中市西屯區朝富路 99 號，<span class="ln">7 樓</span><br>電話 04-2255-5555</p>
+    <div class="acts"><a class="btn full" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=%E5%8F%B0%E4%B8%AD%E6%9E%97%E9%85%92%E5%BA%97%20%E5%8F%B0%E4%B8%AD%E5%B8%82%E8%A5%BF%E5%B1%AF%E5%8D%80%E6%9C%9D%E5%AF%8C%E8%B7%AF99%E8%99%9F">用 Google 地圖導航</a><a class="btn" href="tel:+886422555555">打電話</a></div>
+  </div><i class="cord" aria-hidden="true"></i></div>
+  <div class="todo"><h3>出門前打個勾</h3>
+    <button type="button" aria-pressed="false"><svg viewBox="0 0 30 30" aria-hidden="true"><rect x="3" y="4" width="22" height="22" rx="3"/><path class="tick" d="M8 14l6 7L28 2"/></svg><span><b>開車</b>國道 1 號下台中交流道，沿台灣大道往市區方向，右轉朝富路。飯店有附設停車場。</span></button>
+    <button type="button" aria-pressed="false"><svg viewBox="0 0 30 30" aria-hidden="true"><rect x="3" y="4" width="22" height="22" rx="3"/><path class="tick" d="M8 14l6 7L28 2"/></svg><span><b>搭公車</b>搭到秋紅谷站或朝馬轉運站，再步行到飯店。</span></button>
+    <button type="button" aria-pressed="false"><svg viewBox="0 0 30 30" aria-hidden="true"><rect x="3" y="4" width="22" height="22" rx="3"/><path class="tick" d="M8 14l6 7L28 2"/></svg><span><b>提早出發</b>當天在 228 連假期間（2/27 到 3/1），路上車多。</span></button>
+  </div>
+</div></section>
+
+<section id="bye" class="dots">
+  <div class="hd"><h2 class="rv"><span class="wr">二月二十八日</span><br><span class="wr" style="--d:.6s">台中見</span></h2><p>口袋裡的貼紙，可以拖著玩。</p></div>
+  <div class="desk">
+    <img class="glow" src="img/wash-green.webp" alt="">
+    <img class="p" src="img/groom.webp" width="574" height="947" alt="文齊貼紙" style="width:min(56%,390px);left:max(2%,50% - 400px);bottom:20px;--r:-3deg;z-index:1;--d:.25s">
+    <img class="p" src="img/bride.webp" width="714" height="925" alt="宜君貼紙" style="width:min(66%,480px);right:max(-9%,50% - 440px);bottom:2px;--r:3deg;z-index:2;--d:.45s">
+    <div class="turf" aria-hidden="true"><img src="img/grass-b.webp" alt=""><img class="b" src="img/grass-a.webp" alt=""></div>
+    <div class="pocket"><p lang="en">Brian &amp; Adeline</p></div>
+    <img class="s" src="img/bear.webp" alt="小熊貼紙" style="width:min(24%,150px);left:9%;bottom:84px;--r:-8deg;z-index:5;--d:.7s">
+    <img class="s" src="img/pig.webp" alt="小豬貼紙" style="width:min(21%,130px);right:8%;bottom:88px;--r:9deg;z-index:5;--d:.85s">
+  </div>
+</section>
+</main>
+
+<script src="tex.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i),R=document.documentElement,FX=R.classList.contains('fx');
+// 在一起的日子只改這裡
+const TOGETHER='2022-12-25',WED='2027-02-28',GOAL=Date.parse('2027-02-28T10:00:00+08:00');
+$('nd').textContent=Math.round((Date.parse(WED)-Date.parse(TOGETHER))/864e5).toLocaleString('en-US');
+const clamp=(v,a=0,b=1)=>Math.min(b,Math.max(a,v)),rnd=(a,b)=>a+Math.random()*(b-a),ease=q=>q*q*(3-2*q);
+
+/* ---------- 暈染 ---------- */
+const VS=`#version 300 es
+in vec2 a;void main(){gl_Position=vec4(a,0.,1.);}`;
+const FS=`#version 300 es
+precision highp float;
+uniform sampler2D uImg,uLine,uMask,uNoise;uniform vec2 uRes;uniform vec4 uRect,uEdge;uniform vec2 uO,uF;
+uniform float uDpr,uP,uL,uT,uZ,uE,uMax,uTop;out vec4 o;
+const vec3 PAP=vec3(.992,.988,.965);
+void main(){
+  vec2 p=vec2(gl_FragCoord.x,uRes.y-gl_FragCoord.y)/uDpr;
+  vec2 f=uRect.xy+uF*uRect.zw;                       // 往畫裡走：以兩人之間為中心放大
+  vec2 q=(p-f)/uZ+f;vec2 uv=(q-uRect.xy)/uRect.zw;
+  vec3 n=texture(uNoise,q/560.).rgb,n2=texture(uNoise,q/190.+.37).rgb;
+  float big=n.r-.5,fine=n2.g-.5;
+  // 紙邊：畫不畫滿，邊緣是筆刷的樣子
+  vec2 lo=q-uRect.xy,hi=uRect.xy+uRect.zw-q;
+  float e=min(min(lo.x+uEdge.x,hi.x+uEdge.y),min(min(lo.y,q.y-uTop),hi.y+uEdge.w));
+  float cov=smoothstep(0.,7.,e-26.-big*(95.+uEdge.z)-fine*34.);
+  float rim=cov*(1.-smoothstep(3.,20.,e-26.-big*(95.+uEdge.z)-fine*34.));
+  // 風
+  vec2 cuv=clamp(uv,.002,.998);float m=texture(uMask,cuv).r,man=texture(uMask,cuv).g;
+  float high=mix(.35,1.,smoothstep(.75,.1,cuv.y));
+  vec2 w=vec2(sin(uT*1.15+cuv.x*9.+cuv.y*5.)+.6*sin(uT*2.3+cuv.y*23.+cuv.x*11.),.55*cos(uT*1.4+cuv.x*13.));
+  vec3 gust=texture(uNoise,cuv*.9+vec2(uT*.035,uT*.012)).rgb;
+  vec2 suv=clamp(cuv+w*m*high*(.0016+.0062*smoothstep(.45,.8,gust.r))*vec2(1.,uRect.z/uRect.w),.002,.998);
+  // 顏料到達的時間
+  float d=distance(q,uO)/uMax+big*.62+fine*.1;
+  float fr=uP*1.95-.45,k=fr-d;
+  float wet=smoothstep(0.,.055,k),dry=smoothstep(.02,.55,k);
+  vec3 img=texture(uImg,suv,mix(4.6,0.,dry)).rgb;
+  img=mix(mix(img,PAP,.34),img,dry);
+  float front=wet*(1.-smoothstep(.0,.075,k));
+  img*=mix(vec3(1.),vec3(.70,.80,.60),front*.85);
+  // 樹影與陽光
+  float dap=smoothstep(.44,.72,texture(uNoise,q/430.+vec2(uT*.016,-uT*.009)+w*.004).r);
+  float ray=smoothstep(.35,.9,texture(uNoise,vec2((q.x*.8+q.y*.55)/900.+uT*.008,.3)).r)*smoothstep(1.1,.0,cuv.y);
+  img+=vec3(1.,.93,.66)*(dap*.20*mix(1.,.25,man)+ray*.20*mix(1.,.4,man))*dry*(.25+img);
+  // 線稿
+  float ld=distance(q,uRect.xy+uRect.zw*vec2(.5,.62))/uMax+big*.7;
+  float s=texture(uLine,suv).r,vis=smoothstep(0.,.3,uL*2.-ld-.2);
+  vec3 lin=mix(vec3(.27,.34,.24),PAP,mix(1.,s,vis));
+  vec3 c=mix(lin,min(img,vec3(1.)),wet);
+  c*=mix(1.,.965+.07*texture(uNoise,p/150.).b,.9);
+  c=mix(c,c*vec3(.86,.9,.8),rim*wet*.55);
+  // 離開：清水從下往上洗開
+  float ex=smoothstep(0.,.12,uE*2.15-.62-(1.-p.y*uDpr/uRes.y)*.5-(n.r-.5)*1.1);
+  o=vec4(mix(PAP,c,cov*(1.-ex)),1.);
+}`;
+const load=u=>new Promise((y,n)=>{const i=new Image;i.onload=()=>y(i);i.onerror=n;i.src=u});
+class Painter{
+  constructor(cv,name,fit,focus){this.cv=cv;this.fit=fit;this.f=focus;this.P=0;this.L=0;this.Z=1;this.E=0;this.t=0;this.o=null;this.on=true;this.name=name}
+  async init(){
+    const g=this.g=this.cv.getContext('webgl2',{antialias:false,alpha:false,powerPreference:'low-power'});if(!g)throw 0;
+    const pics=await Promise.all([this.name,this.name+'-line',this.name+'-mask','noise'].map(k=>load(TEX[k])));
+    const pr=g.createProgram();for(const[t,s]of[[g.VERTEX_SHADER,VS],[g.FRAGMENT_SHADER,FS]]){const h=g.createShader(t);g.shaderSource(h,s);g.compileShader(h);if(!g.getShaderParameter(h,g.COMPILE_STATUS))throw Error(g.getShaderInfoLog(h));g.attachShader(pr,h)}
+    g.linkProgram(pr);g.useProgram(pr);this.u=n=>g.getUniformLocation(pr,n);
+    g.bindBuffer(g.ARRAY_BUFFER,g.createBuffer());g.bufferData(g.ARRAY_BUFFER,new Float32Array([-1,-1,3,-1,-1,3]),g.STATIC_DRAW);const a=g.getAttribLocation(pr,'a');g.enableVertexAttribArray(a);g.vertexAttribPointer(a,2,g.FLOAT,false,0,0);
+    pics.forEach((im,i)=>{g.activeTexture(g.TEXTURE0+i);g.bindTexture(g.TEXTURE_2D,g.createTexture());g.texImage2D(g.TEXTURE_2D,0,g.RGB,g.RGB,g.UNSIGNED_BYTE,im);g.generateMipmap(g.TEXTURE_2D);g.texParameteri(g.TEXTURE_2D,g.TEXTURE_MIN_FILTER,g.LINEAR_MIPMAP_LINEAR);const r=i==3?g.REPEAT:g.CLAMP_TO_EDGE;g.texParameteri(g.TEXTURE_2D,g.TEXTURE_WRAP_S,r);g.texParameteri(g.TEXTURE_2D,g.TEXTURE_WRAP_T,r);g.uniform1i(this.u(['uImg','uLine','uMask','uNoise'][i]),i)});
+    this.ar=pics[0].width/pics[0].height;this.loc={};for(const n of['uRes','uRect','uEdge','uO','uF','uDpr','uP','uL','uT','uZ','uE','uMax','uTop'])this.loc[n]=this.u(n);
+    this.size();new ResizeObserver(()=>{this.size();this.draw()}).observe(this.cv);
+    new IntersectionObserver(x=>this.on=x[x.length-1].isIntersecting).observe(this.cv);
+    this.cv.addEventListener('webglcontextlost',()=>{R.classList.remove('gl')});
+  }
+  size(){const w=this.cv.clientWidth,h=this.cv.clientHeight;if(!w||!h)return;this.w=w;this.h=h;
+    this.dpr=Math.min(devicePixelRatio||1,2,Math.sqrt(2.2e6/(w*h)));this.cv.width=Math.round(w*this.dpr);this.cv.height=Math.round(h*this.dpr);Object.assign(this,this.fit(w,h,this.ar))}
+  draw(){const g=this.g,l=this.loc;if(!this.w)return;const r=this.rect,o=this.o||[r[0]+r[2]*.5,r[1]+r[3]*.6];
+    g.viewport(0,0,this.cv.width,this.cv.height);g.uniform2f(l.uRes,this.cv.width,this.cv.height);g.uniform4f(l.uRect,...r);g.uniform4f(l.uEdge,...this.edge);g.uniform2f(l.uO,...o);g.uniform2f(l.uF,...this.f);
+    g.uniform1f(l.uDpr,this.dpr);g.uniform1f(l.uP,this.P);g.uniform1f(l.uL,this.L);g.uniform1f(l.uT,this.t);g.uniform1f(l.uZ,this.Z);g.uniform1f(l.uE,this.E);g.uniform1f(l.uMax,Math.hypot(this.w,this.h)*.72);g.uniform1f(l.uTop,this.top);g.drawArrays(g.TRIANGLES,0,3)}
+}
+
+// 兩張貼在手帳裡的畫：先有線稿，再從一點暈開
+const tree=new Painter($('c1'),'tree',(w,h,ar)=>{const W=Math.max(w*1.16,h*.99*ar),H=W/ar;return{rect:[w*.5-W*.53,h-H+H*.045,W,H],edge:[-6,10,-24,0],top:-18}},[.46,.45]);
+const lawn=new Painter($('c2'),'lawn',(w,h,ar)=>{const W=w*1.04,H=W/ar;return{rect:[(w-W)/2,(h-H)/2,W,H],edge:[18,18,-40,14],top:-14}},[.5,.5]);
+const PT=[tree,lawn];
+const play=(p,x,y,wait=0)=>{if(!p.g||!FX)return;if(x!=null)p.o=[x,y];p.s=performance.now()+wait;p.P=0;p.go=true};
+
+/* ---------- 葉子、花瓣和小貼紙 ---------- */
+const sky=$('sky'),g=sky.getContext('2d'),P=[],COL=['#e59a86','#f6cf5c','#8db377','#fff6df'],SP=['leafa','leafb','leafc','petal','petal'].map(n=>{const i=new Image;i.src=`img/${n}.webp`;return i});let D=1,last=0;
+const fit=()=>{D=Math.min(2,devicePixelRatio||1);sky.width=innerWidth*D;sky.height=innerHeight*D};
+const drift=top=>({i:rnd(0,5)|0,x:rnd(0,innerWidth),y:top?-30:rnd(-innerHeight*.4,innerHeight),vx:rnd(-10,14),vy:rnd(24,46),r:rnd(10,20),a:rnd(0,6),s:rnd(-.9,.9),w:rnd(0,6),keep:1});
+const boom=(x,y,n)=>{if(!FX)return;for(let i=0;i<n&&P.length<190;i++){const t=rnd(0,6.283),v=rnd(90,n>60?640:330),st=i%3==0;P.push({k:st?i%2:-1,i:rnd(0,5)|0,x,y,vx:Math.cos(t)*v,vy:Math.sin(t)*v-180,r:st?rnd(7,12):rnd(12,23),a:rnd(-.8,.8),s:rnd(-3,3),c:COL[(i/3|0)%4],w:t,life:rnd(1.6,3.2)})}};
+const shape=(k,r)=>{g.beginPath();
+  if(k==0){g.moveTo(0,r);g.bezierCurveTo(-r*1.9,-r*.3,-r*.7,-r*1.5,0,-r*.45);g.bezierCurveTo(r*.7,-r*1.5,r*1.9,-r*.3,0,r)}
+  else for(let i=0;i<5;i++){const t=i*1.2566;g.moveTo(Math.cos(t)*r*.55+r*.5,Math.sin(t)*r*.55);g.arc(Math.cos(t)*r*.55,Math.sin(t)*r*.55,r*.5,0,7)}};
+const bits=dt=>{
+  g.setTransform(D,0,0,D,0,0);g.clearRect(0,0,innerWidth,innerHeight);g.lineJoin='round';
+  for(let i=P.length;i--;){const p=P[i];p.a+=p.s*dt;p.w+=dt*1.6;const st=p.k>=0;
+    if(p.keep){p.x+=(p.vx+Math.sin(p.w)*26)*dt;p.y+=p.vy*dt;if(p.y>innerHeight+30)P[i]=drift(1)}
+    else{const d=Math.exp(-2*dt);p.vx*=d;p.vy=p.vy*d+(st?320:130)*dt;p.x+=(p.vx+(st?0:Math.sin(p.w*2)*34))*dt;p.y+=p.vy*dt;p.life-=dt;if(p.life<0||p.y>innerHeight+30){P.splice(i,1);continue}}
+    const im=SP[p.i];if(!st&&(!im.complete||!im.width))continue;
+    g.save();g.translate(p.x,p.y);g.rotate(p.a);g.globalAlpha=p.keep?.6:Math.min(1,p.life*1.6);
+    if(st){shape(p.k,p.r);g.strokeStyle='#fff';g.lineWidth=5;g.shadowColor='#2b402766';g.shadowBlur=3;g.stroke();g.shadowBlur=0;g.fillStyle=p.c;g.fill()}
+    else{g.scale(1,.35+.65*Math.abs(Math.cos(p.w*1.3)));g.drawImage(im,-p.r,-p.r,p.r*2,p.r*2)}
+    g.restore()}
+};
+const dab=(x,y,z=1)=>{if(!FX)return;const e=document.createElement('div');e.className='dab';e.style.cssText=`left:${x}px;top:${y}px;background-image:url(img/wash-${Math.random()<.5?'sage':'gold'}.webp)`;document.body.append(e);
+  e.animate([{transform:'scale(.08) rotate(0)',opacity:.85},{transform:`scale(${z}) rotate(${rnd(-40,40)}deg)`,opacity:.5,offset:.55},{transform:`scale(${z*1.15}) rotate(${rnd(-40,40)}deg)`,opacity:0}],{duration:1900,easing:'cubic-bezier(.1,.7,.3,1)'}).onfinish=()=>e.remove()};
+
+/* ---------- 主迴圈 ---------- */
+const vines=[...document.querySelectorAll('.vine')];
+const frame=now=>{
+  requestAnimationFrame(frame);const dt=Math.min(.05,(now-last)/1000);last=now;bits(dt);
+  for(const p of PT){if(!p.g||!p.loc||!p.on)continue;p.t=now/1000;p.L=p.born?clamp((now-p.born)/1700):0;if(p.go){const q=clamp((now-p.s)/4200);p.P=ease(q)*.45+q*.55}p.draw()}
+  for(const v of vines){const b=v.parentNode.getBoundingClientRect();if(b.top<innerHeight&&b.bottom>0)v.style.setProperty('--v',clamp((innerHeight*.86-b.top)/b.height,0,1.12)*100+'%')}
+};
+if(FX){fit();addEventListener('resize',fit);for(let i=0;i<(innerWidth<760?7:15);i++)P.push(drift());requestAnimationFrame(t=>{last=t;frame(t)})}
+const ready=(async()=>{try{for(const p of PT){await p.init();if(!FX){p.P=p.L=1;p.t=3;p.draw()}}R.classList.add('gl')}catch(e){console.log('no webgl',e);PT.forEach(p=>p.g=null);R.classList.remove('gl')}})();
+const reveal=(p,w=0)=>ready.then(()=>{if(!p.born){p.born=performance.now()+w;play(p,null,null,w+1000)}});
+PT.forEach((p,i)=>$('s'+(i+1)).addEventListener('click',e=>{const b=p.cv.getBoundingClientRect();if(p.g&&p.go&&performance.now()-p.s>1500)play(p,e.clientX-b.x,e.clientY-b.y);dab(e.clientX,e.clientY,1.3);boom(e.clientX,e.clientY,16)}));
+
+// 二月的月曆（2027/2/1 剛好是星期一）
+let rows='';for(let w=0;w<4;w++){rows+='<tr>';for(let d=1;d<8;d++){const n=w*7+d;rows+=n==28?'<td class="big hol">28<small>訂婚</small><img class="ring" src="img/wreath.webp" alt=""></td>':`<td${d>5?' class="hol"':''}>${n}</td>`}rows+='</tr>'}
+$('tb').innerHTML=rows;
+
+// 捲到才貼上
+const count=(e,to,f)=>{const t0=performance.now();const go=t=>{const q=clamp((t-t0)/1500);e.textContent=f(Math.round(to*(1-(1-q)**3)));if(q<1)requestAnimationFrame(go)};requestAnimationFrame(go)};
+const start=()=>{
+  if(!FX)return;
+  const see=new IntersectionObserver(l=>{for(const x of l)if(x.isIntersecting){const e=x.target;see.unobserve(e);e.classList.add('see');
+    if(e.id=='s1')reveal(tree);if(e.id=='s2')reveal(lawn,300);
+    if(e.classList.contains('line'))count($('nd'),+$('nd').textContent.replace(',',''),n=>n.toLocaleString('en-US'));
+    if(e.classList.contains('cal'))setTimeout(()=>{const b=e.querySelector('.big').getBoundingClientRect();boom(b.x+b.width/2,b.y+b.height/2,26)},1900);
+    if(e.classList.contains('desk')){boom(innerWidth*.3,innerHeight*.45,46);setTimeout(()=>boom(innerWidth*.7,innerHeight*.4,46),500)}
+  }},{threshold:.16,rootMargin:'0px 0px -5% 0px'});
+  document.querySelectorAll('.rv,.desk').forEach(e=>see.observe(e));
+};
+
+// 封面：鬆緊帶彈開，封面翻過去，線稿已經在裡面等著上色
+if(R.classList.contains('shut')){
+  const c=$('cover'),m=document.querySelector('main');m.inert=true;
+  c.onclick=()=>{c.onclick=null;const end=()=>{R.classList.remove('shut','go');m.inert=false;scrollTo(0,0);start();boom(innerWidth/2,innerHeight*.42,70)};
+    if(FX){$('s1').classList.add('see');document.querySelectorAll('#s1 .tape').forEach(e=>e.classList.add('see'));reveal(tree,500);R.classList.add('go');setTimeout(end,1650)}else end()};
+}else start();
+
+// 索引標籤
+const tabs=[...document.querySelectorAll('nav a')];
+const nav=new IntersectionObserver(l=>{for(const x of l)if(x.isIntersecting)tabs.forEach(a=>{const on=a.hash=='#'+x.target.id;a.classList.toggle('on',on);on?a.setAttribute('aria-current','true'):a.removeAttribute('aria-current')})},{rootMargin:'-45% 0px -50% 0px'});
+document.querySelectorAll('section').forEach(e=>nav.observe(e));
+
+// 勾選
+document.querySelectorAll('.todo button').forEach(b=>b.onclick=()=>{const on=b.getAttribute('aria-pressed')!='true';b.setAttribute('aria-pressed',on);if(on){const r=b.firstElementChild.getBoundingClientRect();boom(r.x+16,r.y+16,14)}});
+
+// 點哪裡，哪裡就暈開一滴顏料
+document.querySelector('main').addEventListener('click',e=>{if(e.target.closest('a,button,.sheet,.desk>img'))return;dab(e.clientX,e.clientY);boom(e.clientX,e.clientY,8);const t=e.target.closest('.stk,.ic');if(FX&&t){t.classList.remove('boing');void t.offsetWidth;t.classList.add('boing')}});
+
+// 拖貼紙
+document.querySelectorAll('.desk>.s,.desk>.p').forEach(e=>{
+  e.draggable=false;let x=0,y=0,d=null,far=0;const put=s=>e.style.transform=`translate(${x}px,${y}px) rotate(var(--r)) ${s}`;
+  e.addEventListener('pointerdown',p=>{d=[p.clientX-x,p.clientY-y];far=0;e.classList.add('mv','hold');put('scale(1.06)');e.setPointerCapture(p.pointerId)});
+  e.addEventListener('pointermove',p=>{if(!d)return;const nx=p.clientX-d[0],ny=p.clientY-d[1];far+=Math.abs(nx-x)+Math.abs(ny-y);x=nx;y=ny;put('scale(1.06)')});
+  const up=p=>{if(!d)return;d=null;e.classList.remove('hold');put('');if(FX&&p.type=='pointerup'){boom(p.clientX,p.clientY,far<6?18:9);e.animate([{scale:1.06},{scale:.95},{scale:1}],{duration:260})}};
+  e.addEventListener('pointerup',up);e.addEventListener('pointercancel',up);
+});
+
+// 倒數：撕日曆
+let timer;
+const tick=()=>{
+  const t=Math.floor((GOAL-Date.now())/1000);
+  if(t<=0){clearInterval(timer);document.querySelectorAll('[data-t]').forEach(e=>e.style.display='none');const o=$('over');o.hidden=false;o.textContent=Date.now()<Date.parse('2027-03-01T00:00:00+08:00')?'就是今天，等你來。':'謝謝你和我們一起度過這一天。';return}
+  const z=n=>String(n).padStart(2,'0'),put=(i,v)=>{const e=$(i);if(e.textContent===v)return;e.textContent=v;if(FX)e.animate([{filter:'blur(7px)',opacity:.1},{filter:'blur(0)',opacity:1}],{duration:420,easing:'ease-out'})};
+  if($('cd').dataset.n===undefined)$('cd').textContent=Math.floor(t/86400);
+  put('ch',z(Math.floor(t/3600)%24));put('cm',z(Math.floor(t/60)%60));put('cs',z(t%60));
+  if(FX)$('drop').animate([{transform:`scale(.3) rotate(${t%8*45}deg)`,opacity:1},{transform:`scale(1.08) rotate(${t%8*45+25}deg)`,opacity:.5}],{duration:1000,easing:'cubic-bezier(.1,.75,.3,1)'});
+};
+timer=setInterval(tick,1000);tick();
+if(FX){ // 捲到倒數時連撕幾張，停在今天
+  const tear=new IntersectionObserver(l=>{if(R.classList.contains('shut')||!l.some(x=>x.isIntersecting))return;tear.disconnect();
+    const e=$('cd'),to=Math.floor((GOAL-Date.now())/864e5);if(to<0)return;let n=to+5;e.dataset.n=1;e.textContent=n;
+    const go=()=>{if(n<=to){delete e.dataset.n;return}const f=e.cloneNode(true);f.removeAttribute('id');f.setAttribute('aria-hidden','true');f.classList.add('fly');e.parentNode.append(f);e.textContent=--n;
+      f.animate([{transform:'none',opacity:1},{transform:'rotateX(38deg) rotate(4deg)',opacity:1,offset:.35},{transform:'translate(70px,230px) rotateX(50deg) rotate(34deg)',opacity:0}],{duration:640,easing:'ease-in'}).onfinish=()=>f.remove();setTimeout(go,400)};
+    setTimeout(go,800)},{threshold:.7});
+  tear.observe(document.querySelector('.tear'));
+}
+
+const T='胡文齊 & 吳宜君 訂婚',W='台中林酒店 7樓，台中市西屯區朝富路99號',I='10:00 觀禮儀式（7樓 香港廳）\n11:00-12:00 迎賓\n12:00 午宴開始（7樓 台灣廳）';
+$('gcal').href='https://calendar.google.com/calendar/render?action=TEMPLATE&dates=20270228T020000Z/20270228T063000Z&text='+encodeURIComponent(T)+'&location='+encodeURIComponent(W)+'&details='+encodeURIComponent(I);
+$('ics').onclick=()=>{
+  if(self!==top){$('icsnote').textContent='預覽頁不能下載行事曆檔，正式網站上可以。';return}
+  const x=s=>s.replace(/([,;])/g,'\\$1').replace(/\n/g,'\\n');
+  const c=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Brian Adeline//Engagement//ZH','BEGIN:VEVENT','UID:20270228@brian-adeline.github.io','DTSTAMP:20270101T000000Z','DTSTART:20270228T020000Z','DTEND:20270228T063000Z','SUMMARY:'+x(T),'LOCATION:'+x(W),'DESCRIPTION:'+x(I),'END:VEVENT','END:VCALENDAR'].join('\r\n');
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([c],{type:'text/calendar'}));a.download='brian-adeline.ics';a.click();
+};
+}
+</script>
+</body>
+</html>
