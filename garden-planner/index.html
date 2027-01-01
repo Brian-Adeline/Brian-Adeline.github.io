@@ -87,11 +87,12 @@ h1 .en{display:block;font:400 .74em/1.25 var(--scr);color:#3f6634;-webkit-text-s
 #pic{background:#56744c url(img/linen-green.webp);color:#fffdf2}
 #pic p{margin-top:6px}
 .alb{display:grid;grid-template-columns:1fr 1fr;gap:30px 16px;margin-top:44px;align-items:start}
-.ph.a1,.ph.a4{grid-column:span 2}
+.ph.a7,.ph.a4{grid-column:span 2}
+.ph .lf{position:absolute;width:50px;transform:rotate(var(--r));filter:drop-shadow(0 2px 2px #16241166)}
 .ph{all:unset;box-sizing:border-box;position:relative;display:block;cursor:zoom-in;background:#fffef9;padding:7px 7px 20px;box-shadow:0 2px 3px #16241180,0 10px 20px #16241166;transform:rotate(var(--r))}
 .ph:focus-visible{outline:3px solid #ffe08a;outline-offset:3px}
 .ph span,#bw{position:relative;display:block;overflow:hidden}.ph img{width:100%}.ph .gr,#bw .gr{position:absolute;inset:0;width:100%;height:100%}
-.ph .tape{width:88px;height:26px}.a1 .tape,.a4 .tape{width:116px;height:31px}
+.ph .tape{width:88px;height:26px}.a7 .tape,.a4 .tape{width:116px;height:31px}
 #big{border:0;padding:22px 12px;margin:auto;background:none;max-width:none;max-height:none;overflow:visible;width:fit-content}
 #big::backdrop{background:#22331dd9}
 #big figure{position:relative;background:#fffef9;padding:9px 9px 26px;box-shadow:0 20px 50px #0008;width:fit-content;margin:auto}
@@ -283,7 +284,7 @@ td .ring{position:absolute;width:190%;max-width:none;left:-45%;top:50%;translate
   .top{grid-template-columns:330px minmax(0,1fr);gap:60px;align-items:start;margin-top:36px}.tear{margin-top:0;width:100%}
   .sch{padding-left:130px;max-width:760px}.sch .vine{width:96px;left:10px}.ev{padding:22px 30px}.ev .bud{left:-112px;width:78px}.ev .ic{width:110px;right:22px}
   #where{padding-top:170px}#where .in{display:grid;align-items:start;grid-template-columns:1.1fr 1fr;gap:20px 56px}#where h2{grid-column:span 2}.way{grid-column:2;grid-row:2/4;margin-top:26px}.todo{margin-top:20px}.cord{height:330px;top:-304px}.hang{transform-origin:calc(100% - 46px) -300px}.bough{width:700px}
-  .alb{margin-top:52px;grid-template-columns:repeat(24,1fr);gap:44px 0;column-gap:10px}.ph{grid-column:span 8}.ph.a1{grid-column:span 8}.ph.a4{grid-column:span 10}.a2,.a3{grid-column:span 7}.a5,.a6{order:-1}.a1{order:-2}
+  .alb{margin-top:52px;grid-template-columns:repeat(26,1fr);gap:40px 10px}.ph.a7{grid-column:span 12;grid-row:span 2}.ph.a4{grid-column:span 14}.a1,.a8,.a2,.a3{grid-column:span 7}.a5,.a6{grid-column:span 6}
   #bye{padding:70px 0 0;min-height:0}.desk{height:660px}
   #cover{background:#cfdcb6}
   #book{inset:3svh auto 3svh 50%;width:min(600px,64svh);margin-left:calc(min(600px,64svh)/-2);border-radius:6px 18px 18px 6px}
@@ -345,10 +346,12 @@ td .ring{position:absolute;width:190%;max-width:none;left:-45%;top:50%;translate
 <section id="pic"><div class="in">
   <h2 class="rv"><span class="wr">翻翻相簿</span></h2><p>點一張照片，可以放大看。</p>
   <div class="alb">
-    <button type="button" class="ph a1 rv" style="--r:-1.4deg;--d:0.35s"><i class="tape t2 rv" style="left:-14px;top:-8px;--r:-22deg" aria-hidden="true"></i><span><img src="img/a1s.webp" width="1100" height="1273" loading="lazy" alt=""><img class="gr" src="img/a1.webp" width="1100" height="1273" loading="lazy" alt="婚紗照，文齊從身後摟著宜君，宜君捧著白色花束"></span></button>
+    <button type="button" class="ph a7 rv" style="--r:-1deg;--d:.35s"><i class="tape t1 rv" style="left:50%;margin-left:-58px;top:-15px;--r:-3deg" aria-hidden="true"></i><span><img src="img/a7s.webp" width="1100" height="1650" loading="lazy" alt=""><img class="gr" src="img/a7.webp" width="1100" height="1650" loading="lazy" alt="婚紗照，文齊捧著花坐在圓窗上，低頭看著抬起頭的宜君"></span><img class="lf" src="img/leafa.webp" alt="" style="right:-12px;bottom:-14px;--r:24deg"><img class="lf" src="img/leafc.webp" alt="" style="right:22px;bottom:-20px;--r:80deg;width:38px"></button>
+    <button type="button" class="ph a1 rv" style="--r:-1.4deg;--d:0.35s"><i class="tape t4 rv" style="left:-14px;top:-8px;--r:-22deg" aria-hidden="true"></i><span><img src="img/a1s.webp" width="1100" height="1273" loading="lazy" alt=""><img class="gr" src="img/a1.webp" width="1100" height="1273" loading="lazy" alt="婚紗照，文齊從身後摟著宜君，宜君捧著白色花束"></span></button>
+    <button type="button" class="ph a8 rv" style="--r:1.7deg;--d:.35s"><i class="tape t3 rv" style="right:-16px;top:-15px;--r:14deg" aria-hidden="true"></i><span><img src="img/a8s.webp" width="1100" height="1223" loading="lazy" alt=""><img class="gr" src="img/a8.webp" width="1100" height="1223" loading="lazy" alt="婚紗照，文齊靠著石牆，轉頭和宜君對望"></span><img class="lf" src="img/leafb.webp" alt="" style="left:-10px;bottom:-12px;--r:-30deg;width:36px"></button>
+    <button type="button" class="ph a4 rv" style="--r:1.1deg;--d:0.35s"><i class="tape t1 rv" style="left:50%;margin-left:-58px;top:-15px;--r:-2deg" aria-hidden="true"></i><span><img src="img/a4s.webp" width="1100" height="734" loading="lazy" alt=""><img class="gr" src="img/a4.webp" width="1100" height="734" loading="lazy" alt="婚紗照，兩人隔著一段距離對望，文齊拿著花束"></span></button>
     <button type="button" class="ph a2 rv" style="--r:1.8deg;--d:0.47s"><i class="tape t4 rv" style="left:50%;margin-left:-44px;top:-14px;--r:3deg" aria-hidden="true"></i><span><img src="img/a2s.webp" width="1100" height="1094" loading="lazy" alt=""><img class="gr" src="img/a2.webp" width="1100" height="1094" loading="lazy" alt="婚紗照，宜君靠在文齊肩上，兩人看著鏡頭笑"></span></button>
     <button type="button" class="ph a3 rv" style="--r:-2deg;--d:0.59s"><i class="tape t3 rv" style="left:-14px;top:-9px;--r:-16deg" aria-hidden="true"></i><span><img src="img/a3s.webp" width="1100" height="1101" loading="lazy" alt=""><img class="gr" src="img/a3.webp" width="1100" height="1101" loading="lazy" alt="婚紗照，兩人往前走，回頭望向同一邊"></span></button>
-    <button type="button" class="ph a4 rv" style="--r:1.1deg;--d:0.35s"><i class="tape t1 rv" style="left:50%;margin-left:-58px;top:-15px;--r:-2deg" aria-hidden="true"></i><span><img src="img/a4s.webp" width="1100" height="734" loading="lazy" alt=""><img class="gr" src="img/a4.webp" width="1100" height="734" loading="lazy" alt="婚紗照，兩人隔著一段距離對望，文齊拿著花束"></span></button>
     <button type="button" class="ph a5 rv" style="--r:2deg;--d:0.47s"><i class="tape t3 rv" style="left:-12px;top:-8px;--r:-18deg" aria-hidden="true"></i><span><img src="img/a5s.webp" width="1100" height="1322" loading="lazy" alt=""><img class="gr" src="img/a5.webp" width="1100" height="1322" loading="lazy" alt="婚紗照，戴著戒指的兩隻手牽在一起"></span></button>
     <button type="button" class="ph a6 rv" style="--r:-1.6deg;--d:0.59s"><i class="tape t2 rv" style="right:-14px;top:-6px;--r:16deg" aria-hidden="true"></i><span><img src="img/a6s.webp" width="1100" height="1306" loading="lazy" alt=""><img class="gr" src="img/a6.webp" width="1100" height="1306" loading="lazy" alt="婚紗照，兩人挽著手走過斑馬線"></span></button>
   </div>
