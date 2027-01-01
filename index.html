@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>文齊與宜君的喜帖</title>
-<meta name="claude:search" content="A mobile-first electronic wedding invitation in Traditional Chinese, first preview. Guests tap a bud to make a peach branch bloom, then read the schedule, halls, directions, a live countdown and a February calendar. Flat illustrated peach blossoms in pink and deep plum. Also called 電子喜帖 or wedding website.">
+<meta name="claude:search" content="A mobile-first electronic engagement invitation in Traditional Chinese, first preview. Guests tap a bud to make a peach branch bloom, then read the schedule, halls, directions, a live countdown and a February calendar. Flat illustrated peach blossoms in pink and deep plum. Also called 電子喜帖 or engagement website.">
 <meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -154,14 +154,14 @@ dt{font-weight:700;color:var(--red)}
 <section id="invite">
   <p class="poem">桃之夭夭，灼灼其華。<br>之子于歸，宜其室家。</p>
   <div class="say">
-    <h2>我們要結婚了</h2>
+    <h2>我們要訂婚了</h2>
     <p>二〇二七年二月二十八日，農曆正月廿三。誠摯邀請你來觀禮、入席，和我們一起度過這一天。</p>
     <p><small>詩句出自《詩經．桃夭》，寫的是桃花盛開時的婚禮。封面那兩句話裡，藏著宜君的「宜」和「君」，也藏著文齊的「齊」。</small></p>
   </div>
 </section>
 
 <section id="down">
-  <h2 id="dt">距離婚禮還有</h2>
+  <h2 id="dt">距離訂婚還有</h2>
   <div class="clock" id="clock" role="timer" aria-labelledby="dt">
     <p class="days"><b id="cd">–</b>天</p>
     <div class="hms"><p><b id="ch">–</b>時</p><p><b id="cm">–</b>分</p><p><b id="cs">–</b>秒</p></div>
@@ -251,7 +251,7 @@ const tick=()=>{
 };
 const timer=setInterval(tick,1000);tick();
 
-const T='胡文齊 & 吳宜君 婚禮',W='台中林酒店 7樓，台中市西屯區朝富路99號',D='10:00 觀禮儀式（7樓 香港廳）\n11:00-12:00 迎賓\n12:00 午宴開始（7樓 台灣廳）';
+const T='胡文齊 & 吳宜君 訂婚',W='台中林酒店 7樓，台中市西屯區朝富路99號',D='10:00 觀禮儀式（7樓 香港廳）\n11:00-12:00 迎賓\n12:00 午宴開始（7樓 台灣廳）';
 $('gcal').href='https://calendar.google.com/calendar/render?action=TEMPLATE&dates=20270228T020000Z/20270228T063000Z&text='+encodeURIComponent(T)+'&location='+encodeURIComponent(W)+'&details='+encodeURIComponent(D);
 $('ics').onclick=()=>{
   if(self!==top){$('icsnote').textContent='預覽頁不能下載行事曆檔，正式網站上可以。';return}
