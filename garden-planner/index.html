@@ -4,15 +4,15 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>文齊與宜君的花園手帳</title>
-<meta name="claude:search" content="A mobile-first electronic engagement invitation in Traditional Chinese that combines a watercolour garden with a paper planner (手帳). Guests open a linen notebook painted with grass and daisies; inside, pencil drawings of the couple bleed into colour, and the countdown, calendar, day schedule, directions and a pocket of stickers sit among washi tape, vines and handwriting. Also called 電子喜帖.">
+<meta name="claude:search" content="A mobile-first electronic engagement invitation in Traditional Chinese that combines a watercolour garden with a paper planner (手帳). Guests open a linen notebook painted with grass and daisies; inside, pencil sketches bleed into the couple's photographs, and the countdown, calendar, day schedule, directions and a pocket of stickers sit among washi tape, vines and handwriting. Also called 電子喜帖.">
 <meta name="robots" content="noindex">
 <meta name="theme-color" content="#56744c">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Covered+By+Your+Grace&family=Imperial+Script&family=LXGW+WenKai+TC:wght@400;700&display=swap">
-<link rel="preload" as="font" type="font/woff2" href="font/hand.woff2" crossorigin>
+<link rel="preload" as="font" type="font/woff2" href="font/hand.woff2?v=2" crossorigin>
 <style>
-@font-face{font-family:TechoHand;src:url(font/hand.woff2) format("woff2");font-display:block;unicode-range:U+20-2B,U+2D,U+2F,U+3B-7E,U+2013,U+3000-FFEF}
+@font-face{font-family:TechoHand;src:url(font/hand.woff2?v=2) format("woff2");font-display:block;unicode-range:U+20-2B,U+2D,U+2F,U+3B-7E,U+2013,U+3000-FFEF}
 @property --g{syntax:"<percentage>";inherits:false;initial-value:0%}
 :root{--green:#56744c;--ink:#2b4027;--soft:#50644a;--pap:#fdfcf6;--butter:#fdf3cd;--meadow:#e6eed7;--red:#c4543f;--tab:30px;
   --hand:TechoHand,"Covered By Your Grace","LXGW WenKai TC","Kaiti TC",cursive;--txt:"LXGW WenKai TC","Kaiti TC","BiauKai",serif;--scr:"Imperial Script","Snell Roundhand",cursive}
@@ -66,7 +66,7 @@ nav a.on{text-decoration:underline;text-underline-offset:3px;text-decoration-thi
 #hi{padding-top:38px;padding-bottom:172px}
 #hi .sheet{--r:-1.3deg;margin:0 0 0 -4px}
 #hi .w{aspect-ratio:4/5.5}
-#hi .sheet img{object-position:50% 78%}
+#hi .sheet img{object-position:50% 50%}
 h1{font:400 clamp(54px,16.4vw,118px)/1.12 var(--hand);-webkit-text-stroke:.024em;margin-top:20px}
 h1 .en{display:block;font:400 .74em/1.25 var(--scr);color:#3f6634;-webkit-text-stroke:0}
 .body p+p{margin-top:.9em}
@@ -106,7 +106,7 @@ td.hol{color:var(--red)}
 td.big{padding:0;text-align:center;vertical-align:middle;background:#fff3c0;font-size:27px}
 td.big small{display:block;font:700 clamp(13px,3.7vw,20px)/1.1 var(--txt);-webkit-text-stroke:0;margin-top:1px}
 td .ring{position:absolute;width:190%;max-width:none;left:-45%;top:50%;translate:0 -50%;z-index:1}
-.cal .bear{position:absolute;width:82px;right:-4px;top:-38px;z-index:2}
+.cal .bear{position:absolute;width:88px;right:0;top:-38px;z-index:2}
 .note:not(:empty){margin-top:12px;font-size:16px;line-height:1.55}
 
 /* 當日流程：卡片貼在藤蔓旁 */
@@ -151,7 +151,7 @@ td .ring{position:absolute;width:190%;max-width:none;left:-45%;top:50%;translate
 .desk>img{position:absolute;cursor:grab;touch-action:pan-y}
 .desk>img.s{touch-action:none}
 .desk>img.hold{cursor:grabbing;filter:drop-shadow(0 16px 12px #2b402755);z-index:9!important}
-.desk .turf{bottom:122px;width:max(104%,560px);z-index:3}
+.desk .turf{bottom:106px;width:max(104%,560px);z-index:3}
 .desk .glow{position:absolute;left:50%;top:-2%;width:min(104%,560px);max-width:none;translate:-50% 0;pointer-events:none;opacity:.75}
 .pocket{position:absolute;inset:auto 0 0 0;height:172px;z-index:4;background:url(img/linen-cream.webp);box-shadow:0 -3px 9px #1a2c1540;pointer-events:none;display:grid;place-items:end center;padding:0 16px 20px 30px;text-align:center}
 .pocket::before{content:"";position:absolute;inset:9px 10px 9px 24px;border:1.5px dashed #8aa277;border-top:0}
@@ -168,11 +168,14 @@ td .ring{position:absolute;width:190%;max-width:none;left:-45%;top:50%;translate
 #cover .lab{display:inline-block;margin-top:1.4svh;background:#fffef8;padding:5px 20px 6px;font:400 min(11.2vw,6.2svh)/1.25 var(--hand);-webkit-text-stroke:.02em;transform:rotate(-2deg);white-space:nowrap;box-shadow:0 2px 5px #1a2c1540}
 #cover .dt{font:400 min(9.6vw,5.4svh)/1.2 var(--hand);-webkit-text-stroke:.02em;margin-top:1.5svh}
 #cover .halo{position:absolute;left:calc(50% + 2px);translate:-50% 0;bottom:max(104px,13svh);width:auto;height:min(54svh,104vw);max-width:none;mix-blend-mode:multiply}
-#cover .cp{position:absolute;width:auto;height:min(50svh,94vw);max-width:none;left:calc(50% + 2px);bottom:max(92px,11.5svh);--r:-1.5deg;--x:-50%;transform:translateX(-50%) rotate(-1.5deg);z-index:1}
+#cover .cp{position:absolute;width:auto;height:min(54svh,128vw);max-width:none;left:calc(50% + 2px);bottom:max(84px,10.6svh);--r:-1.5deg;--x:-50%;transform:translateX(-50%) rotate(-1.5deg);z-index:1}
 #cover .st{position:absolute;z-index:3;--r:0deg;transform:rotate(var(--r))}
 #cover .turf{bottom:-6px;width:max(104%,800px);z-index:2;mix-blend-mode:multiply}
 #strap{position:absolute;top:-3%;bottom:-3%;right:22px;width:22px;z-index:4;background:repeating-linear-gradient(90deg,#54794a 0 2px,#6f9562 2px 5px);box-shadow:3px 0 6px #1a2c1555,-1px 0 3px #1a2c1533}
 #open{position:absolute;z-index:5;left:50%;bottom:max(20px,3.2svh);transform:translateX(-50%);min-width:204px;min-height:58px;font-size:22px;background:#ffe08a;border:0;border-radius:3px;box-shadow:0 4px 10px #1a2c1555}
+
+.pola{border:5px solid #fff;border-bottom-width:13px;box-shadow:0 1px 2px #1a2c1544,0 5px 10px #1a2c1540;background:#fff}
+.ic.pola{transform:rotate(var(--r))}
 
 /* 特效 */
 #sky{position:fixed;inset:0;width:100%;height:100%;z-index:6;pointer-events:none}
@@ -244,7 +247,7 @@ td .ring{position:absolute;width:190%;max-width:none;left:-45%;top:50%;translate
   #cover{background:#cfdcb6}
   #book{inset:3svh auto 3svh 50%;width:min(600px,64svh);margin-left:calc(min(600px,64svh)/-2);border-radius:6px 18px 18px 6px}
   #cover .big{font-size:min(100px,10.6svh)}#cover .lab{font-size:min(46px,5svh)}#cover .dt{font-size:min(42px,4.6svh)}
-  #cover .cp{height:min(50svh,500px);bottom:11svh}#cover .halo{height:min(54svh,540px)}
+  #cover .cp{height:min(52svh,620px);bottom:10.4svh}#cover .halo{height:min(54svh,540px)}
   .go #cover{background:#cfdcb600;transition:background .9s .5s}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
@@ -261,12 +264,11 @@ td .ring{position:absolute;width:190%;max-width:none;left:-45%;top:50%;translate
     <p class="dt">2027.2.28 台中</p>
   </div>
   <img class="halo" src="img/wash-green.webp" alt="">
-  <img class="cp" src="img/couple.webp" width="864" height="940" alt="插畫貼紙，文齊拿著白色花束，看著穿白紗的宜君">
+  <img class="cp" src="img/couple.webp?v=2" width="775" height="1207" alt="婚紗照貼紙，文齊拿著白色捧花，宜君挽著他，兩人相視微笑">
   <div class="turf" aria-hidden="true"><img src="img/grass-a.webp" alt=""><img class="b" src="img/grass-b.webp" alt=""></div>
-  <img class="st" src="img/bear.webp" alt="小熊貼紙" style="width:min(21vw,108px);left:38px;bottom:max(84px,10.4svh);--r:-9deg;--d:1.3s">
-  <img class="st" src="img/pig.webp" alt="小豬貼紙" style="width:min(18vw,92px);right:54px;bottom:max(80px,10svh);--r:10deg;--d:1.45s">
-  <img class="st" src="img/lav.webp" alt="" style="width:min(23vw,120px);right:50px;top:max(150px,18svh);--r:16deg;--d:.35s">
-  <img class="st" src="img/daisy.webp" alt="" style="width:min(19vw,100px);right:min(25vw,130px);top:max(200px,29svh);--r:-10deg;--d:.5s">
+  <img class="st" src="img/daisy.webp" alt="" style="width:min(18vw,92px);left:38px;bottom:max(92px,12svh);--r:-9deg;--d:1.3s">
+  <img class="st" src="img/cosmos.webp" alt="" style="width:min(19vw,96px);right:52px;bottom:max(92px,12svh);--r:10deg;--d:1.45s">
+  <img class="st" src="img/lav.webp" alt="" style="width:min(19vw,104px);right:50px;top:max(128px,15svh);--r:16deg;--d:.35s">
   <div id="strap"></div>
   <button class="btn" id="open" type="button">翻開手帳</button>
 </div></div>
@@ -277,8 +279,8 @@ td .ring{position:absolute;width:190%;max-width:none;left:-45%;top:50%;translate
 
 <main>
 <section id="hi" class="dots"><div class="in">
-  <div><figure class="sheet rv" id="s1"><i class="tape t2 rv" style="left:-16px;top:-4px;--r:-24deg" aria-hidden="true"></i><i class="tape t1 rv" style="right:-20px;top:-4px;--r:19deg;--d:.65s" aria-hidden="true"></i><div class="w"><img src="img/tree.webp" alt="水彩插畫，兩人站在大樹下，文齊拿著花看著宜君"><canvas id="c1" aria-hidden="true"></canvas></div></figure>
-  <p class="cap">點一下畫，可以重新上色</p></div>
+  <div><figure class="sheet rv" id="s1"><i class="tape t2 rv" style="left:-16px;top:-4px;--r:-24deg" aria-hidden="true"></i><i class="tape t1 rv" style="right:-20px;top:-4px;--r:19deg;--d:.65s" aria-hidden="true"></i><div class="w"><img src="img/tree.webp?v=2" alt="婚紗照，夕陽下的草地上，兩人在樹旁對望，身邊飄著泡泡"><canvas id="c1" aria-hidden="true"></canvas></div></figure>
+  <p class="cap">點一下照片，可以重新上色</p></div>
   <div>
     <h1 class="rv"><span class="ln wr">文齊 &amp; 宜君</span><span class="en"><span class="wr ln" style="--d:.6s" lang="en">Brian &amp; Adeline</span></span></h1>
     <div class="body">
@@ -290,7 +292,7 @@ td .ring{position:absolute;width:190%;max-width:none;left:-45%;top:50%;translate
 
 <section id="us" class="grid"><div class="in">
   <h2 class="rv"><span class="ln wr">從聖誕節</span><span class="ln wr" style="--d:.6s">到二二八</span></h2>
-  <figure class="sheet rv" id="s2"><i class="tape t3 rv" style="left:50%;margin-left:-58px;top:-15px;--r:-3deg" aria-hidden="true"></i><div class="w"><img src="img/lawn.webp" alt="水彩插畫，兩人在草地上，中間的牌子寫著 2022.12.25 Brian &amp; Adeline，旁邊坐著小熊和小豬"><canvas id="c2" aria-hidden="true"></canvas></div></figure>
+  <figure class="sheet rv" id="s2"><i class="tape t3 rv" style="left:50%;margin-left:-58px;top:-15px;--r:-3deg" aria-hidden="true"></i><div class="w"><img src="img/lawn.webp?v=2" alt="婚紗照，兩人在草原上往前走，一起回頭笑"><canvas id="c2" aria-hidden="true"></canvas></div></figure>
   <div class="line rv"><img class="vine" src="img/vine.webp" alt="">
     <p><b>2022.12.25</b>我們在一起</p>
     <p class="mid">過了 <b id="nd">1,526</b> 天</p>
@@ -307,7 +309,7 @@ td .ring{position:absolute;width:190%;max-width:none;left:-45%;top:50%;translate
       <p id="over" class="body" hidden></p>
     </div>
     <div>
-      <div class="cal rv"><h3>2027 年 2 月</h3><img class="bear stk rv" src="img/bear.webp" alt="" style="--r:8deg;--d:1.3s">
+      <div class="cal rv"><h3>2027 年 2 月</h3><img class="bear stk rv pola" src="img/hold.webp" alt="" style="--r:8deg;--d:1.3s">
       <table aria-label="2027 年 2 月"><thead><tr><th>一</th><th>二</th><th>三</th><th>四</th><th>五</th><th>六</th><th>日</th></tr></thead><tbody id="tb"></tbody></table></div>
       <p class="hint">2 月 28 日是星期日。</p>
       <div class="acts"><a class="btn full" id="gcal" target="_blank" rel="noopener" href="#feb">加入 Google 日曆</a><button class="btn" id="ics" type="button">加入 Apple 行事曆</button></div>
@@ -319,9 +321,9 @@ td .ring{position:absolute;width:190%;max-width:none;left:-45%;top:50%;translate
 <section id="day"><div class="in">
   <h2 class="rv"><span class="wr">當日行程</span></h2>
   <div class="sch"><img class="vine" src="img/vine.webp" alt="">
-    <div class="ev a rv"><i class="tape t2 rv" style="right:-22px;top:-13px;width:88px;--r:14deg" aria-hidden="true"></i><img class="bud" src="img/flower.webp" alt=""><time datetime="2027-02-28T10:00+08:00">10:00</time><h3>觀禮儀式</h3><p>7 樓 香港廳</p><img class="ic" src="img/daisy.webp" alt=""></div>
-    <div class="ev b rv"><i class="tape t3 rv" style="right:-22px;top:-13px;width:88px;--r:-9deg" aria-hidden="true"></i><img class="bud" src="img/flower.webp" alt=""><time datetime="2027-02-28T11:00+08:00">11:00</time><h3>迎賓</h3><p>11:00 到 12:00</p><img class="ic" src="img/bear.webp" alt=""></div>
-    <div class="ev c rv"><i class="tape t4 rv" style="right:-22px;top:-13px;width:88px;--r:12deg" aria-hidden="true"></i><img class="bud" src="img/flower.webp" alt=""><time datetime="2027-02-28T12:00+08:00">12:00</time><h3>午宴開始</h3><p>7 樓 台灣廳</p><img class="ic" src="img/pig.webp" alt=""></div>
+    <div class="ev a rv"><i class="tape t2 rv" style="right:-22px;top:-13px;width:88px;--r:14deg" aria-hidden="true"></i><img class="bud" src="img/flower.webp" alt=""><time datetime="2027-02-28T10:00+08:00">10:00</time><h3>觀禮儀式</h3><p>7 樓 香港廳</p><img class="ic pola" src="img/rings.webp" alt="" style="--r:6deg"></div>
+    <div class="ev b rv"><i class="tape t3 rv" style="right:-22px;top:-13px;width:88px;--r:-9deg" aria-hidden="true"></i><img class="bud" src="img/flower.webp" alt=""><time datetime="2027-02-28T11:00+08:00">11:00</time><h3>迎賓</h3><p>11:00 到 12:00</p><img class="ic" src="img/bouquet.webp" alt=""></div>
+    <div class="ev c rv"><i class="tape t4 rv" style="right:-22px;top:-13px;width:88px;--r:12deg" aria-hidden="true"></i><img class="bud" src="img/flower.webp" alt=""><time datetime="2027-02-28T12:00+08:00">12:00</time><h3>午宴開始</h3><p>7 樓 台灣廳</p><img class="ic" src="img/daisy.webp" alt=""></div>
   </div>
   <p class="hint">兩個廳都在台中林酒店 7 樓。</p>
 </div></section>
@@ -340,20 +342,20 @@ td .ring{position:absolute;width:190%;max-width:none;left:-45%;top:50%;translate
 </div></section>
 
 <section id="bye" class="dots">
-  <div class="hd"><h2 class="rv"><span class="wr">二月二十八日</span><br><span class="wr" style="--d:.6s">台中見</span></h2><p>口袋裡的貼紙，可以拖著玩。</p></div>
+  <div class="hd"><h2 class="rv"><span class="wr">二月二十八日</span><br><span class="wr" style="--d:.6s">台中見</span></h2><p>口袋裡的照片和貼紙，可以拖著玩。</p></div>
   <div class="desk">
     <img class="glow" src="img/wash-green.webp" alt="">
-    <img class="p" src="img/groom.webp" width="574" height="947" alt="文齊貼紙" style="width:min(56%,390px);left:max(2%,50% - 400px);bottom:20px;--r:-3deg;z-index:1;--d:.25s">
-    <img class="p" src="img/bride.webp" width="714" height="925" alt="宜君貼紙" style="width:min(66%,480px);right:max(-9%,50% - 440px);bottom:2px;--r:3deg;z-index:2;--d:.45s">
+    <img class="p" src="img/hug.webp" width="918" height="1208" alt="婚紗照貼紙，宜君抱著文齊，兩人笑著對看" style="width:min(80%,460px);left:max(10%,50% - 230px);bottom:0;--r:-2deg;z-index:2;--d:.25s">
     <div class="turf" aria-hidden="true"><img src="img/grass-b.webp" alt=""><img class="b" src="img/grass-a.webp" alt=""></div>
     <div class="pocket"><p lang="en">Brian &amp; Adeline</p></div>
-    <img class="s" src="img/bear.webp" alt="小熊貼紙" style="width:min(24%,150px);left:9%;bottom:84px;--r:-8deg;z-index:5;--d:.7s">
-    <img class="s" src="img/pig.webp" alt="小豬貼紙" style="width:min(21%,130px);right:8%;bottom:88px;--r:9deg;z-index:5;--d:.85s">
+    <img class="s pola" src="img/rings.webp" alt="小相片，兩人牽著手" style="width:min(25%,150px);left:9%;bottom:76px;--r:-8deg;z-index:5;--d:.7s">
+    <img class="s pola" src="img/hold.webp" alt="小相片，兩人靠在一起笑" style="width:min(25%,150px);right:7%;bottom:80px;--r:9deg;z-index:5;--d:.85s">
+    <img class="s" src="img/bouquet.webp" alt="捧花貼紙" style="width:min(25%,150px);left:calc(50% - min(12.5%,75px));bottom:92px;--r:4deg;z-index:6;--d:1s">
   </div>
 </section>
 </main>
 
-<script src="tex.js"></script>
+<script src="tex.js?v=2"></script>
 <script>
 {
 const $=i=>document.getElementById(i),R=document.documentElement,FX=R.classList.contains('fx');
@@ -433,7 +435,7 @@ class Painter{
 }
 
 // 兩張貼在手帳裡的畫：先有線稿，再從一點暈開
-const tree=new Painter($('c1'),'tree',(w,h,ar)=>{const W=Math.max(w*1.16,h*.99*ar),H=W/ar;return{rect:[w*.5-W*.53,h-H+H*.045,W,H],edge:[-6,10,-24,0],top:-18}},[.46,.45]);
+const tree=new Painter($('c1'),'tree',(w,h,ar)=>{const W=Math.max(w*1.03,h*1.03*ar),H=W/ar;return{rect:[(w-W)/2,(h-H)*.6,W,H],edge:[26,26,-46,26],top:-26}},[.5,.4]);
 const lawn=new Painter($('c2'),'lawn',(w,h,ar)=>{const W=w*1.04,H=W/ar;return{rect:[(w-W)/2,(h-H)/2,W,H],edge:[18,18,-40,14],top:-14}},[.5,.5]);
 const PT=[tree,lawn];
 const play=(p,x,y,wait=0)=>{if(!p.g||!FX)return;if(x!=null)p.o=[x,y];p.s=performance.now()+wait;p.P=0;p.go=true};
