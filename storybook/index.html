@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>文齊與宜君的繪本</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#cfe2e6">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bpmf+Iansui&family=Iansui&display=swap">
+<style>
+:root{--ink:#35474c;--red:#c8412f;--blue:#3f7d92;--pap:#fffdf6;--f:"Iansui","LXGW WenKai TC","Kaiti TC",cursive;--z:"Bpmf Iansui",var(--f)}
+*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;margin:0;overflow:hidden;overscroll-behavior:none}
+body{color-scheme:light;color:var(--ink);background:#dfecee url(img/cloth-bg.jpg) center/120px;font:400 17px/1.55 var(--f);user-select:none;-webkit-user-select:none}
+h1,h2,p,ul{margin:0;padding:0;font-weight:400}
+img{display:block;width:100%;height:100%;pointer-events:none}
+a,button{color:inherit;font:inherit}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+[hidden]{display:none!important}
+
+/* 書 */
+#stage{position:fixed;inset:0;perspective:1900px;perspective-origin:50% 45%;touch-action:none}
+#book{position:absolute;left:50%;top:var(--top);width:var(--bw);height:var(--bh);margin-left:calc(var(--bw)/-2);transition:transform 1s cubic-bezier(.5,0,.2,1)}
+.half{position:absolute;width:var(--w);height:var(--h);right:0;bottom:0}
+.leaf{transform-origin:50% 0;visibility:hidden}
+.wide .leaf{transform-origin:0 50%}
+.leaf.near{visibility:visible}
+.face{position:absolute;inset:0;overflow:hidden;background:var(--pap);border-radius:0 0 10px 10px}
+.wide .face{border-radius:0 10px 10px 0}
+.back{transform:scaleY(-1);border-radius:10px 10px 0 0}
+.wide .back{transform:scaleX(-1);border-radius:10px 0 0 10px}
+.leaf:not(.up) .back,.leaf.up .front{visibility:hidden}
+.leaf:not(.near) *{visibility:hidden}
+.board{position:absolute;inset:-7px;background:var(--blue);border-radius:13px;box-shadow:0 10px 26px #2b4a5266,0 2px 5px #2b4a5266}
+#base .board,.leaf .board{top:-3px}
+.wide #base .board,.wide .leaf .board{top:-7px;left:-3px}
+.leaf .board{box-shadow:none}
+#edge{position:absolute;inset:0 4px -4px;background:repeating-linear-gradient(#fffdf6 0 1px,#d8d0bf 1px 2px);border-radius:0 0 10px 10px}
+.wide #edge{inset:4px -4px 4px 0;background:repeating-linear-gradient(90deg,#fffdf6 0 1px,#d8d0bf 1px 2px)}
+.dim{position:absolute;inset:0;background:#24383f;opacity:0;pointer-events:none;z-index:9}
+.face::after{content:"";position:absolute;inset:0;pointer-events:none;z-index:8;background:linear-gradient(#3b2f2440,#3b2f2414 4%,#0000 11%)}
+.wide .face::after{background:linear-gradient(90deg,#3b2f2440,#3b2f2414 4%,#0000 11%)}
+#cover::after{background:linear-gradient(#1d3a45aa,#1d3a4533 3%,#fff5 4%,#0000 7%)}
+.wide #cover::after{background:linear-gradient(90deg,#1d3a45aa,#1d3a4533 3%,#fff5 4%,#0000 7%)}
+
+/* 圖 */
+.sc{position:absolute;left:50%;top:calc((var(--h) - var(--q))*var(--f,.5));width:var(--q);height:var(--q);margin-left:calc(var(--q)/-2)}
+.l{position:absolute}
+.l.tap{cursor:pointer}
+#rim{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.strip{position:absolute;left:0;width:400%;background-repeat:repeat-x;background-size:50% 100%}
+
+/* 字 */
+.tx{container-type:size}
+.tx>div{position:absolute;inset:0;padding:max(14px,4cqh) max(18px,5cqw) max(12px,4cqh);display:flex;flex-direction:column;align-items:center;justify-content:space-evenly;text-align:center}
+.tx h2{font:400 min(9cqw,12.8cqh)/1.35 var(--z)}
+.tx h2 span,.ln{display:inline-block;white-space:nowrap}
+.tx p,.tx li{font-size:clamp(14px,min(4.9cqw,6.2cqh),26px);line-height:1.5;text-wrap:pretty}
+.big{font-size:min(17cqw,25cqh)!important;line-height:1.05!important;color:var(--red);white-space:nowrap}
+.big small{font-size:.45em}
+.mid{font-size:min(10.5cqw,15cqh)!important;line-height:1.15!important;color:var(--red)}
+.who{display:flex;gap:min(5cqw,26px);align-items:center;justify-content:center;font-size:min(8cqw,11cqh)!important;line-height:1.15!important}
+.who span span{display:block;font-size:.62em}
+.who svg{width:1em;color:#e8604f}
+.acts{display:flex;flex-wrap:wrap;gap:8px 10px;justify-content:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:4px 16px;border:2px solid var(--ink);background:var(--pap);border-radius:22px 18px 24px 17px;font-size:17px;line-height:1.2;text-decoration:none;cursor:pointer;white-space:nowrap}
+.btn.full{background:var(--red);border-color:var(--red);color:#fffdf6}
+.btn:active{transform:scale(.95)}
+#cnt{display:flex;gap:min(3cqw,16px);justify-content:center;align-items:baseline}
+#cnt b{font-weight:400;font-size:min(10.5cqw,14cqh);line-height:1.1;color:var(--red);margin-right:3px;display:inline-block;min-width:1.15em;text-align:right;font-variant-numeric:tabular-nums}
+.rows{list-style:none;width:100%;max-width:30em}
+.rows li{display:flex;align-items:center;gap:.6em;padding:min(1.6cqh,10px) 0;border-bottom:2px dotted #35474c66;font-size:clamp(15px,min(5.2cqw,7cqh),29px)}
+.rows li:last-child{border:0}
+.rows time{width:6.2em;text-align:left;color:var(--red);white-space:nowrap}
+.rows span{flex:1;text-align:left}
+.rows b{font-weight:400;background:#4f8f8c;color:#fff;border-radius:9px 12px 8px 11px;padding:0 .5em;white-space:nowrap}
+.way{text-align:left}
+.way span{text-wrap:balance}.way li{align-items:flex-start;font-size:clamp(13.5px,min(4.15cqw,5.5cqh),23px)!important;line-height:1.45}
+.way b{margin-top:.05em}
+.note:empty{display:none}.tx .note{font-size:14px}
+.ear{position:absolute;right:0;bottom:0;width:min(13cqw,58px);aspect-ratio:1;border:0;padding:0;cursor:pointer;z-index:10;background:linear-gradient(315deg,#dfecee 50%,#0000 50%)}
+.ear::before{content:"";position:absolute;inset:0;background:linear-gradient(315deg,#0000 50%,#e7dcc3 50%,#fffaf0 78%);filter:drop-shadow(-2px -2px 2px #35474c44);border-radius:12px 0 0 0}
+
+@container (max-height:290px){.acts .btn{min-height:40px;font-size:15px;padding:4px 12px}}
+body.low .ear{width:30px}
+
+/* 封面 */
+#title{position:absolute;inset:4.5% 0 auto;text-align:center;z-index:3;pointer-events:none}
+#title h1{font:400 calc(var(--w)*.108)/1.3 var(--z);-webkit-text-stroke:.6px;color:#213d4a}
+.leaf.up #title{visibility:hidden}
+.squat #title{inset:auto 0 calc(100% + 20px);transition:opacity .25s}.squat.opened #title{opacity:0}.squat #peek{display:none}.squat #title h1{font-size:calc(var(--w)*.108);white-space:nowrap}
+#title p{font-size:calc(var(--w)*.058);line-height:1.3;color:#213d4a}
+#peek{position:absolute;width:calc(var(--w)*.5);left:calc(50% - var(--w)*.25);top:calc(var(--h) - var(--w)*.395);transition:transform .8s,opacity .5s;aspect-ratio:28.9/24.2}
+.wide #peek{width:calc(var(--w)*.36);left:103%;top:calc(var(--h) - var(--w)*.33)}
+.wide #title{padding-left:3%}.wide #title h1{font-size:calc(var(--w)*.1)}
+
+/* 操作 */
+#bar{position:fixed;inset:auto 0 max(9px,env(safe-area-inset-bottom));display:flex;justify-content:center;align-items:center;gap:12px;z-index:5;transition:opacity .4s}
+#bar p{background:#fffdf6;border-radius:14px;padding:3px 12px;font-size:16px;min-width:88px;text-align:center}
+#open{position:fixed;left:50%;z-index:6;min-height:58px;min-width:190px;font-size:23px;transform:translateX(-50%);box-shadow:0 5px 14px #2b4a5255;transition:opacity .3s}
+#bq{position:fixed;width:min(36vw,170px);z-index:0;transition:opacity .5s;pointer-events:none}
+.opened #open,.opened #bq{opacity:0;pointer-events:none;visibility:hidden}
+.opened #peek{transform:translateY(60%);opacity:0;visibility:hidden}
+body:not(.opened) #bar{opacity:0;pointer-events:none;visibility:hidden}
+#fxc{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:7}
+
+/* 動畫 */
+@media(prefers-reduced-motion:no-preference){
+.l.pop{transform:perspective(1100px) rotateX(-88deg);transform-origin:50% 100%;opacity:0}
+.l.drop{transform:perspective(1100px) rotateX(88deg);transform-origin:50% 0;opacity:0}
+.on .l.pop{animation:pop 1s cubic-bezier(.3,1.5,.5,1) var(--d,0s) both}
+.on .l.drop{animation:drop 1.1s cubic-bezier(.3,1.5,.5,1) var(--d,0s) both}
+@keyframes pop{0%{transform:perspective(1100px) rotateX(-88deg);opacity:0}15%{opacity:1}100%{transform:perspective(1100px) rotateX(0);opacity:1}}
+@keyframes drop{0%{transform:perspective(1100px) rotateX(88deg);opacity:0}15%{opacity:1}100%{transform:perspective(1100px) rotateX(0);opacity:1}}
+.on .sway{transform-origin:50% 100%;animation:sway 2.4s ease-in-out infinite alternate}
+.on .sway2{transform-origin:50% 100%;animation:sway 2s ease-in-out -1s infinite alternate-reverse}
+@keyframes sway{from{transform:rotate(-3.5deg)}to{transform:rotate(3.5deg)}}
+.on .walk{transform-origin:50% 100%;animation:walk .62s ease-in-out infinite alternate}
+@keyframes walk{0%{transform:rotate(-5deg)}50%{transform:translateY(-5%)}100%{transform:rotate(5deg)}}
+.on .drift{animation:drift 9s ease-in-out infinite alternate}.on .drift2{animation:drift 12s ease-in-out -5s infinite alternate-reverse}
+@keyframes drift{from{transform:translateX(-26%)}to{transform:translateX(30%)}}
+.on .tw{animation:tw 1.1s ease-in-out infinite alternate}.on .tw2{animation:tw 1.1s ease-in-out -1.1s infinite alternate}
+@keyframes tw{from{opacity:.25}to{opacity:1}}
+.on .beat{animation:beat 1.1s ease-in-out infinite}
+@keyframes beat{0%,60%,100%{transform:scale(1)}20%{transform:scale(1.24)}40%{transform:scale(.96)}}
+.on .turn{animation:turn 26s linear infinite}.on .roll{animation:turn .8s linear infinite}
+@keyframes turn{to{transform:rotate(360deg)}}
+.on .float{animation:float 5s ease-in-out infinite alternate}
+@keyframes float{from{transform:translate(-9%,7%) rotate(-3deg)}to{transform:translate(9%,-7%) rotate(3deg)}}
+.on .bump{animation:bump .34s ease-in-out infinite alternate}
+@keyframes bump{from{transform:translateY(-.9%)}to{transform:translateY(.9%) rotate(.5deg)}}
+.on .strip{animation:go var(--t) linear infinite}
+@keyframes go{to{transform:translateX(-50%)}}
+.on .rise{animation:rise var(--t) linear var(--d) infinite both}
+@keyframes rise{0%{transform:translate(0,420%) rotate(-5deg);opacity:0}12%{opacity:1}50%{transform:translate(28%,80%) rotate(5deg)}85%{opacity:1}100%{transform:translate(-10%,-260%) rotate(-4deg);opacity:0}}
+.hop{animation:hop .7s ease-out!important}
+@keyframes hop{30%{transform:translateY(-26%) rotate(-7deg)}60%{transform:none}78%{transform:translateY(-9%) rotate(5deg)}}
+.zoom{transform-origin:50% 62%}.on .zoom{animation:zoom 14s ease-in-out infinite alternate}
+@keyframes zoom{to{transform:scale(1.07)}}
+.door{transition:transform 1.3s cubic-bezier(.5,0,.3,1.15)}
+#rim path{stroke-dasharray:1;stroke-dashoffset:1}
+.on #rim path{animation:draw 1.3s ease-in-out 1.3s forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+.ear::before{animation:ear 1.9s ease-in-out infinite;transform-origin:0 0}
+@keyframes ear{50%{transform:scale(1.2)}}
+#peek img{animation:peek 3.2s ease-in-out infinite alternate;transform-origin:50% 100%}
+@keyframes peek{from{transform:translateY(9%) rotate(-2deg)}to{transform:translateY(-3%) rotate(2deg)}}
+body:not(.opened) #open{animation:call 1.5s ease-in-out infinite}
+@keyframes call{50%{transform:translateX(-50%) scale(1.07)}}
+.on h2 i{display:inline-block;font-style:normal;animation:letter .55s cubic-bezier(.3,1.6,.5,1) calc(.1s + var(--i)*.06s) both}
+@keyframes letter{from{opacity:0;transform:translateY(.5em) rotate(-14deg) scale(.6)}}
+}
+h2 i{font-style:normal}
+</style>
+</head>
+<body>
+<div id="bq"><img src="img/bq-bq.webp" alt=""></div>
+<div id="stage"><div id="book">
+  <div id="peek"><img src="img/bq-peek.webp" alt=""></div>
+  <div class="half" id="base"><div class="board"></div><div id="edge"></div></div>
+</div></div>
+<button class="btn full" id="open" type="button">翻開繪本</button>
+<nav id="bar" aria-label="翻頁"><button class="btn" id="prev" type="button">上一頁</button><p id="pg" role="status"></p><button class="btn full" id="next" type="button">下一頁</button></nav>
+<canvas id="fxc" aria-hidden="true"></canvas>
+
+<template id="texts">
+<div><h2>聖誕節那天，|我們在一󠇢起了。</h2><p class="big" style="font-size:min(14cqw,20cqh)!important">2022.12.25</p></div>
+<div><h2>春夏秋冬，|走了四圈。</h2><p class="big"><span id="nd">1,526</span><small> 天</small></p><p>從在一起，走到訂婚這一天。</p></div>
+<div><h2>我們的下一󠇡頁，|是訂婚。</h2><p class="who"><span>胡文齊<span lang="en">Brian</span></span><svg viewBox="0 0 24 22" aria-hidden="true"><path fill="currentColor" d="M12 21C-5 10 2-3 12 5c10-8 17 5 0 16Z"/></svg><span>吳宜君<span lang="en">Adeline</span></span></p><p><span class="ln">誠摯邀請你來觀禮、入席，</span><span class="ln">和我們一起度過這一天。</span></p></div>
+<div><h2 id="dt">就是這一󠇢天！</h2><p><span class="ln">2027 年 2 月 28 日，星期日</span></p><p id="cnt" role="timer"><span><b id="cd">–</b>天</span><span><b id="ch">–</b>時</span><span><b id="cm">–</b>分</span><span><b id="cs">–</b>秒</span></p><div class="acts"><a class="btn full" id="gcal" target="_blank" rel="noopener" href="#">Google 日曆</a><button class="btn" id="ics" type="button">Apple 行事曆</button></div><p class="note" id="icsnote" role="status"></p></div>
+<div><h2>推開門，|請進來。</h2><ul class="rows"><li><time>10:00</time><span>觀禮儀式</span><b>香港廳</b></li><li><time>11:00–12:00</time><span>迎賓</span></li><li><time>12:00</time><span>午宴開始</span><b>台灣廳</b></li></ul><p><span class="ln">兩個廳都在台中林酒店 7 樓。</span></p></div>
+<div><h2>在這裡等你。</h2><p><span style="font-size:1.45em">台中林酒店 7 樓</span><br>台中市西屯區朝富路 99 號<br>04-2255-5555</p><div class="acts"><a class="btn full" target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&amp;query=%E5%8F%B0%E4%B8%AD%E6%9E%97%E9%85%92%E5%BA%97%20%E5%8F%B0%E4%B8%AD%E5%B8%82%E8%A5%BF%E5%B1%AF%E5%8D%80%E6%9C%9D%E5%AF%8C%E8%B7%AF99%E8%99%9F">開 Google 地圖</a><a class="btn" href="tel:+886422555555">打電話</a></div></div>
+<div><h2>路上慢慢來。</h2><ul class="rows way"><li><b>開車</b><span>國道 1 號下台中交流道，沿台灣大道往市區，右轉朝富路。飯店有停車場。</span></li><li><b>公車</b><span>搭到秋紅谷站或朝馬轉運站，再步行到飯店。</span></li><li><b>連假</b><span>當天是 228 連假，車比較多，建議早點出門。</span></li></ul></div>
+<div><h2>二月二十八日，|台中見！</h2><p class="who"><span>文齊<span lang="en">Brian</span></span><svg viewBox="0 0 24 22" aria-hidden="true"><path fill="currentColor" d="M12 21C-5 10 2-3 12 5c10-8 17 5 0 16Z"/></svg><span>宜君<span lang="en">Adeline</span></span></p><button class="btn" id="again" type="button">從頭再看一次</button></div>
+</template>
+
+<script>
+{
+const $=i=>document.getElementById(i),RM=matchMedia('(prefers-reduced-motion:reduce)').matches;
+// 交往日只改這裡（第二頁的天數會跟著算；第一頁的日期要另外改字）
+const TOGETHER='2022-12-25',WED='2027-02-28',DAYS=Math.round((Date.parse(WED)-Date.parse(TOGETHER))/864e5);
+// 每個圖層在 1000x1000 畫面裡的位置（百分比），由 pack.py 產生
+const BOX={"cover":[["bg","jpg",[0,0,100,100]],["cloud1","webp",[44.3,28.9,15.0,8.3]],["cloud2","webp",[82.9,23.8,14.0,7.5]],["us","webp",[0.0,29.2,100.0,70.8]]],"xmas":[["bg","jpg",[0,0,100,100]],["tree","webp",[23.6,21.5,53.6,61.9]],["la","webp",[30.3,39.3,40.6,38.9]],["lb","webp",[33.5,37.9,34.2,40.9]],["star","webp",[43.7,13.4,14.1,14.1]],["gifts","webp",[7.3,75.8,86.0,16.4]],["bear","webp",[34.4,61.1,19.2,27.2]],["calf","webp",[47.8,58.4,21.5,29.9]],["heart","webp",[46.4,52.0,9.0,8.0]]],"wheel":[["wheel","webp",[0,0,100,100]]],"year":[["bg","jpg",[0,0,100,100]],["sun","webp",[66.6,7.8,26.6,26.5]],["cloud1","webp",[8.0,13.3,21.3,11.7]],["cloud2","webp",[46.3,6.7,15.0,8.5]],["pair","webp",[36.9,26.6,29.0,24.2]]],"oak":[["bg","jpg",[0,0,100,100]],["pair","webp",[7.1,6.6,92.0,87.2]]],"cal":[["bg","jpg",[0,0,100,100]],["flags","webp",[0.0,9.4,100.0,13.1]],["sheet","webp",[16.7,16.0,66.8,59.9]],["bear","webp",[17.0,72.9,16.0,23.2]],["calf","webp",[65.5,70.7,18.1,25.2]]],"door":[["bg","jpg",[0,0,100,100]],["d1","webp",[9.2,26.7,17.2,56.7]],["d2","webp",[25.7,26.7,17.1,56.6]],["d3","webp",[57.2,26.7,17.2,56.6]],["d4","webp",[73.7,26.7,17.1,56.6]],["bear","webp",[34.0,71.8,18.2,24.2]],["calf","webp",[47.2,69.4,18.9,26.6]]],"hotel":[["bg","jpg",[0,0,100,100]],["cloud1","webp",[38.5,14.1,19.0,10.2]],["cloud2","webp",[82.4,3.3,14.9,7.8]],["hotel","webp",[47.3,8.3,46.9,78.0]],["glow","webp",[61.5,38.2,23.8,5.2]],["front","webp",[0.0,67.8,100.0,32.2]],["balloon","webp",[16.0,16.7,26.1,58.1]]],"roadfar":[["far","webp",[0,38.0,0,44.0]]],"roadnear":[["near","webp",[0,42.0,0,40.0]]],"road":[["bg","jpg",[0,0,100,100]],["cloud1","webp",[13.3,14.7,21.2,11.1]],["cloud2","webp",[67.6,9.6,16.8,9.1]],["car","webp",[19.6,42.6,62.1,38.0]],["w1","webp",[27.9,76.1,10.3,10.3]],["w2","webp",[63.8,76.1,10.4,10.3]]],"end":[["bg","jpg",[0,0,100,100]],["lan","webp",[41.4,21.3,17.2,17.6]],["bear","webp",[30.0,55.4,23.3,31.2]],["calf","webp",[46.9,52.3,24.6,34.3]],["heart","webp",[45.9,43.3,8.5,7.6]]],"cloth":[],"bq":[["bq","webp",[33.6,35.5,32.7,32.3]],["peek","webp",[36.8,26.6,28.9,24.2]]]};
+// 每頁的圖和動作：圖層名 → [外層動作, 內層動作, 延遲秒數]
+const PAGES=[
+ {s:'cover',f:.7,alt:'封面插畫：文齊穿灰色西裝、宜君穿黑色禮服，一起坐在草地上笑著，前面放著小熊和小牛玩偶',m:{cloud1:['','drift'],cloud2:['','drift2']}},
+ {s:'xmas',alt:'聖誕樹下，小熊和小牛手牽手',m:{tree:['pop','',0],la:['pop','tw',.5],lb:['pop','tw2',.5],star:['pop','beat',.8],gifts:['pop','',.35],bear:['pop tap','sway',.6],calf:['pop tap','sway2',.75],heart:['pop','beat',1.5]}},
+ {s:'year',alt:'小熊和小牛走在一顆轉動的四季圓球上，春夏秋冬輪流經過',m:{sun:['','turn'],cloud1:['','drift'],cloud2:['','drift2'],pair:['tap','walk']}},
+ {s:'oak',f:.12,alt:'大樹下，文齊拿著白色花束看著穿白紗的宜君',m:{bg:['','zoom'],pair:['pop','',.15]}},
+ {s:'cal',alt:'二〇二七年二月的月曆，二十八日被圈起來',m:{flags:['drop','',0],sheet:['drop','',.25],bear:['pop tap','sway',.7],calf:['pop tap','sway2',.85]}},
+ {s:'door',alt:'兩扇門，香港廳裡是花拱門和戒指，台灣廳裡是擺好菜的圓桌',m:{d1:['door tap','',0],d2:['door tap','',0],d3:['door tap','',0],d4:['door tap','',0],bear:['pop tap','sway',.1],calf:['pop tap','sway2',.25]}},
+ {s:'hotel',alt:'小熊和小牛搭熱氣球飛向飯店，七樓亮著燈',m:{cloud1:['','drift'],cloud2:['','drift2'],hotel:['pop','',.1],glow:['pop','tw',.5],front:['pop','',.3],balloon:['tap','float']}},
+ {s:'road',alt:'小熊和小牛開著黃色小車，經過一路的樹和房子',m:{cloud1:['','drift'],cloud2:['','drift2'],car:['tap','bump'],w1:['','roll'],w2:['','roll']}},
+ {s:'end',alt:'黃昏的花草地上，小熊和小牛揮著手，天燈慢慢升起',m:{bear:['pop tap','sway',.1],calf:['pop tap','sway2',.25],heart:['pop','beat',.9]}}
+];
+const N=PAGES.length-1;
+const layer=(s,[n,e,b],m=['','',0])=>`<div class="l ${m[0]}" data-n="${n}" style="left:${b[0]}%;top:${b[1]}%;width:${b[2]}%;height:${b[3]}%;--d:${m[2]||0}s"><img class="${m[1]}" src="img/${s}-${n}.${e}" alt=""></div>`;
+const scene=k=>{const P=PAGES[k];let h='';
+  for(const b of BOX[P.s]){
+    if(P.s=='end'&&b[0]=='lan'){[[4,30,.9,11,0],[24,10,.62,14,-6],[67,16,.7,13,-3],[82,34,1,12,-8],[46,4,.5,16,-11]].forEach(([x,y,z,t,d])=>h+=`<div class="l" style="left:${x}%;top:${y}%;width:${17*z}%;height:${17.4*z}%"><img class="rise" style="--t:${t}s;--d:${d}s" src="img/end-lan.webp" alt=""></div>`);continue}
+    if(P.s=='year'&&b[0]=='pair')h+='<div class="l" id="wheel" style="left:-35%;top:22%;width:170%;height:170%"><img src="img/wheel-wheel.webp" alt=""></div>';
+    if(P.s=='road'&&b[0]=='car')for(const[n,t]of[['far',46],['near',15]]){const r=BOX['road'+n][0][2];h+=`<div class="strip" style="top:${r[1]}%;height:${r[3]}%;--t:${t}s;background-image:url(img/road${n}-${n}.webp)"></div>`}
+    h+=layer(P.s,b,P.m[b[0]]);
+    if(b[0]=='sheet')h+='<svg id="rim" viewBox="0 0 1000 1000" aria-hidden="true"><path pathLength="1" d="M752 612C716 566 676 606 698 652C710 680 734 696 752 708C776 694 800 672 806 646C816 600 776 572 750 614" fill="none" stroke="#c8412f" stroke-width="8" stroke-linecap="round"/></svg>'}
+  return `<div class="sc" style="--f:${P.f??.5}">${h}</div>`};
+
+// 組書
+const book=$('book'),leaves=[],arts=[],texts=[];
+const T=[...$('texts').content.children];
+T.forEach(d=>{const h=d.querySelector('h2');let i=0;h.setAttribute('aria-label',h.textContent.replace(/\||[\u{E0100}-\u{E01EF}]/gu,''));
+  h.innerHTML=h.textContent.split('|').map(s=>`<span aria-hidden="true">${[...new Intl.Segmenter('zh',{granularity:'grapheme'}).segment(s)].map(c=>`<i style="--i:${i++}">${c.segment}</i>`).join('')}</span>`).join('')});
+const mk=(c,p)=>{const e=document.createElement('div');e.className=c;p.append(e);return e};
+const text=(k,p)=>{const f=mk('face front tx',p);f.append(T[k-1]);if(k<N)f.insertAdjacentHTML('beforeend','<button class="ear" type="button" aria-label="翻到下一頁" tabindex="-1"></button>');mk('dim',f);texts[k]=f};
+for(let j=0;j<N;j++){
+  const L=mk('half leaf',book);leaves.push(L);
+  if(j==0){mk('board',L);const f=mk('face front',L);f.id='cover';f.innerHTML=scene(0);L.insertAdjacentHTML('beforeend','<div id="title"><h1>我們要訂婚了</h1><p>文齊 Brian 與宜君 Adeline</p></div>');f.setAttribute('aria-label',PAGES[0].alt);mk('dim',f);texts[0]=f}
+  else text(j,L);
+  const b=mk('face back',L);b.innerHTML=scene(j+1);b.setAttribute('role','img');b.setAttribute('aria-label',PAGES[j+1].alt);mk('dim',b);arts[j+1]=b;
+}
+text(N,$('base'));
+
+// 尺寸
+let W=0,H=0,wide=false;
+const fit=()=>{const vw=innerWidth,vh=innerHeight;wide=vw>vh*1.02;const B=66;
+  if(wide){H=Math.min(vh-B-34,vw*.47,760);W=Math.min(vw*.47-8,H*1.08)}else{W=Math.min(vw-22,600);H=Math.min((vh-B-20)/2,W*1.06)}
+  W=Math.round(W);H=Math.round(H);const bw=wide?2*W:W,bh=wide?H:2*H,top=Math.max(12,(vh-B-bh)/2);
+  const S=document.documentElement.style;for(const[k,v]of Object.entries({w:W,h:H,q:Math.max(W,H),bw,bh,top}))S.setProperty('--'+k,v+'px');
+  document.body.classList.toggle('wide',wide);document.body.classList.toggle('low',H<300);document.body.classList.toggle('squat',H<W*.86);
+  const cb=wide?top+H:vh/2+H/2+10;
+  $('open').style.top=Math.min(vh-70,cb+(wide?6:Math.max(14,(vh-cb-58)*.38)))+'px';
+  $('bq').style.cssText=wide?`left:${vw*.06}px;top:${vh*.3}px;width:${Math.min(vw*.2,260)}px`:`left:-16px;top:${Math.min(vh-120,cb+20)}px`;
+  place()};
+const place=()=>{const y=(innerHeight/2-10)-(parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--top'))+1.5*H);
+  book.style.transform=cur==0&&!goal?(wide?`translateX(${-W/2}px)`:`translateY(${y}px)`):'none'};
+
+// 翻頁
+let rewind=false,cur=0,busy=false,goal=0,queued=0,raf=0;
+const pose=(j,a)=>{const L=leaves[j],s=Math.sin(a*Math.PI/180),k=4.5*s;
+  L.style.transform=a<=0?'none':wide?`rotateY(${-a}deg) skewY(${-k}deg)`:`rotateX(${a}deg) skewX(${k}deg)`;
+  L.classList.toggle('up',a>90);L.style.setProperty('--a',a);
+  for(const d of L.querySelectorAll('.dim'))d.style.opacity=s*.2};
+const show=()=>{leaves.forEach((L,j)=>{const near=j==0||j>=cur-2&&j<=cur+1;L.classList.toggle('near',near);L.style.zIndex=j<cur?j+1:60-j;
+    L.inert=!(j==cur);if(j!=cur||!busy)pose(j,j<cur?180:0)});
+  $('base').inert=cur!=N;$('base').style.zIndex=0;
+  $('pg').textContent=`${cur} / ${N}`;$('pg').setAttribute('aria-label',`第 ${cur} 頁，共 ${N} 頁`);
+  $('next').disabled=cur==N;$('next').style.visibility=cur==N?'hidden':'';
+  document.body.classList.toggle('opened',cur>0||goal>0)};
+const land=()=>{busy=false;goal=cur;show();if(rewind&&cur>0){grab(-1);settle(0,RM?0:190);return}rewind=false;place();
+  arts.forEach((e,k)=>e&&e.classList.toggle('on',k==cur));texts.forEach((e,k)=>e.classList.toggle('on',k==cur));enter(cur);
+  if(queued){const q=queued;queued=0;flip(q,420)}};
+let leaf=0,ang=0,dir=0;
+const grab=d=>{if(busy||cur+d<0||cur+d>N)return false;busy=true;dir=d;goal=cur+d;leaf=d>0?cur:cur-1;ang=d>0?0:180;leaves[leaf].style.zIndex=99;
+  if(cur==0)document.body.classList.add('opened');if(goal)$('pg').textContent=`${goal} / ${N}`;place();leave(cur);return true};
+const settle=(to,ms)=>{const from=ang,t0=performance.now();cancelAnimationFrame(raf);
+  const go=t=>{const q=ms?Math.min(1,Math.max(0,(t-t0)/ms)):1,e=q<.5?4*q*q*q:1-(-2*q+2)**3/2;ang=from+(to-from)*e;pose(leaf,ang);
+    if(q<1)raf=requestAnimationFrame(go);else{if(to==(dir>0?180:0))cur+=dir;land()}};
+  go(t0)};
+const flip=(d,ms=1050)=>{if(busy){queued=d;return}if(grab(d))settle(d>0?180:0,RM?0:ms)};
+$('next').onclick=()=>flip(1);$('prev').onclick=()=>flip(-1);$('open').onclick=()=>flip(1,1400);
+$('again').onclick=()=>{if(!busy&&cur>0){rewind=true;grab(-1);settle(0,RM?0:190)}};
+addEventListener('keydown',e=>{if(['ArrowRight','ArrowDown','PageDown'].includes(e.key))flip(1);else if(['ArrowLeft','ArrowUp','PageUp'].includes(e.key))flip(-1)});
+let wl=0;addEventListener('wheel',e=>{const d=Math.abs(e.deltaY)>Math.abs(e.deltaX)?e.deltaY:e.deltaX,n=Date.now();if(Math.abs(d)>12&&n-wl>1150){wl=n;flip(d>0?1:-1)}},{passive:true});
+
+// 手指拖著翻；四季輪盤可以用手轉
+let dn=null;const stage=$('stage');
+stage.addEventListener('pointerdown',e=>{if(e.button||dn)return;dn={id:e.pointerId,x:e.clientX,y:e.clientY,t:e.timeStamp,m:'',el:e.target,w:!!e.target.closest('.back')&&cur==2}});
+addEventListener('pointermove',e=>{if(!dn||e.pointerId!=dn.id)return;const dx=e.clientX-dn.x,dy=e.clientY-dn.y;
+  if(!dn.m){if(Math.hypot(dx,dy)<9)return;
+    if(dn.w&&Math.abs(dx)>Math.abs(dy)){dn.m='spin';dn.a=spin.a;spin.hand=true}
+    else{const v=wide?dx:(Math.abs(dy)>=Math.abs(dx)?dy:dx);dn.ax=wide||Math.abs(dx)>Math.abs(dy)?'x':'y';dn.m=grab(v<0?1:-1)?'flip':'no'}}
+  if(dn.m=='spin')spin.a=dn.a+dx/W*70;
+  if(dn.m=='flip'&&!RM){const v=-(dn.ax=='x'?dx:dy)*dir,p=Math.max(0,Math.min(1,v/((dn.ax=='x'?W:H)*1.15)));dn.p=p;ang=dir>0?p*178:180-p*178;pose(leaf,ang)}});
+const up=e=>{if(!dn||e.pointerId!=dn.id)return;const D=dn;dn=null;
+  if(D.m=='spin')spin.hand=false;
+  else if(D.m=='flip'){const fast=(D.p||0)/Math.max(60,e.timeStamp-D.t)>.0012,ok=e.type!='pointercancel'&&((D.p||0)>.3||fast||RM);settle((dir>0)==ok?180:0,RM?0:ok?300+600*(1-(D.p||0)):350)}
+  else if(!D.m&&e.type=='pointerup')tap(D.el,e)};
+addEventListener('pointerup',up);addEventListener('pointercancel',up);
+const tap=(el,e)=>{if(cur==0){flip(1,1400);return}
+  const l=el.closest('.tap');
+  if(l&&l.classList.contains('door')){const r=l.dataset.n>'d2';door(r?1:0,!doors[r?1:0]);return}
+  if(l){const i=l.firstElementChild;i.classList.remove('hop');void i.offsetWidth;i.classList.add('hop');setTimeout(()=>i.classList.remove('hop'),720);boom(e.clientX,e.clientY,14);return}
+  if(el.closest('.ear')||(el.closest('.front')&&!el.closest('a,button')))flip(1);
+  else if(el.closest('.back'))boom(e.clientX,e.clientY,10)};
+
+// 每頁自己的戲
+const timers=[];const later=(f,t)=>timers.push(setTimeout(f,t));
+const doors=[false,false],door=(k,o)=>{doors[k]=o;(k?['d3','d4']:['d1','d2']).forEach((n,i)=>{const d=arts[5].querySelector(`[data-n=${n}]`);d.style.transformOrigin=i?'100% 50%':'0 50%';d.style.transform=`perspective(900px) rotateY(${o?(i?78:-78):0}deg)`});
+  if(o&&!RM){const r=arts[5].querySelector(`[data-n=${k?'d3':'d1'}]`).getBoundingClientRect();later(()=>boom(r.left+W*.17,r.top+r.height*.4,26),500)}};
+const spin={a:90,hand:false,t0:0};
+const wheelEl=$('wheel').firstElementChild;
+const turn=t=>{if(cur!=2||busy)return void(wheelEl.style.transform=`rotate(${spin.a}deg)`);
+  const q=Math.min(1,Math.max(0,(t-spin.t0)/5200));
+  if(q<1&&!spin.hand&&!spin.free){const e=1-(1-q)**2.6;spin.a=90-1440*e;$('nd').textContent=Math.round(DAYS*e).toLocaleString('en-US')}
+  else{spin.free=true;$('nd').textContent=DAYS.toLocaleString('en-US');if(!spin.hand)spin.a-=.09}
+  wheelEl.style.transform=`rotate(${spin.a}deg)`;requestAnimationFrame(turn)};
+const enter=k=>{
+  if(k==2&&!RM){spin.t0=performance.now()+250;spin.free=false;requestAnimationFrame(turn)}
+  if(k==4&&!RM)later(()=>{const r=arts[4].querySelector('.sc').getBoundingClientRect();boom(r.left+r.width*.75,r.top+r.height*.65,46)},2500);
+  if(k==5){later(()=>door(0,true),RM?0:900);later(()=>door(1,true),RM?0:1900)}
+  if(k==8){later(()=>boom(innerWidth*.28,innerHeight*.35,50),700);later(()=>boom(innerWidth*.72,innerHeight*.3,50),1200)}
+  rain=k==3?(innerWidth<760?14:22):0};
+const leave=k=>{timers.splice(0).forEach(clearTimeout);rain=0;if(k==5)setTimeout(()=>{door(0,false);door(1,false)},600)};
+
+// 花瓣、樹葉、紙花
+const cv=$('fxc'),g=cv.getContext('2d'),Q=[];let rain=0,live=false,lt=0,dpr=1;
+const rnd=(a,b)=>a+Math.random()*(b-a),CO=['#e8604f','#f2b84f','#fffdf6','#5b93a6','#f2a0a8'],LE=['#9dbb66','#c3cf7c','#7ba35a','#f6c8cd'];
+const boom=(x,y,n)=>{if(RM)return;for(let i=0;i<n&&Q.length<200;i++){const t=rnd(0,6.283),v=rnd(70,n>30?480:260);Q.push({k:i%3,x,y,vx:Math.cos(t)*v,vy:Math.sin(t)*v-150,r:rnd(4,8),a:t,s:rnd(-6,6),c:CO[i%5],w:t,life:rnd(1.2,2.4)})}wake()};
+const wake=()=>{if(!live){live=true;lt=performance.now();requestAnimationFrame(draw)}};
+const draw=now=>{const dt=Math.min(.05,Math.max(0,(now-lt)/1000));lt=now;
+  if(Q.filter(p=>p.keep).length<rain&&Math.random()<.12)Q.push({keep:1,k:3,x:rnd(0,innerWidth),y:-12,vx:rnd(-14,14),vy:rnd(38,70),r:rnd(6,10),a:rnd(0,6),s:rnd(-1.5,1.5),c:LE[Math.random()*4|0],w:rnd(0,6),life:9});
+  g.setTransform(dpr,0,0,dpr,0,0);g.clearRect(0,0,innerWidth,innerHeight);
+  for(let i=Q.length;i--;){const p=Q[i];p.a+=p.s*dt;p.w+=dt*2;
+    if(p.keep){p.x+=(p.vx+Math.sin(p.w)*30)*dt;p.y+=p.vy*dt;if(!rain)p.life=Math.min(p.life,.7)}else{const d=Math.exp(-2.4*dt);p.vx*=d;p.vy=p.vy*d+300*dt;p.x+=p.vx*dt;p.y+=p.vy*dt}
+    if(!p.keep||!rain)p.life-=dt;if(p.life<0||p.y>innerHeight+15){Q.splice(i,1);continue}
+    g.save();g.translate(p.x,p.y);g.rotate(p.a);g.scale(1,.5+.5*Math.abs(Math.cos(p.w)));g.globalAlpha=Math.min(1,p.life*1.7);g.fillStyle=p.c;const r=p.r;g.beginPath();
+    if(p.k==0){g.moveTo(0,r);g.bezierCurveTo(-r*1.9,-r*.3,-r*.7,-r*1.5,0,-r*.45);g.bezierCurveTo(r*.7,-r*1.5,r*1.9,-r*.3,0,r)}else if(p.k==1)g.arc(0,0,r*.6,0,7);else if(p.k==2)g.rect(-r*.5,-r*.8,r,r*1.6);else{g.moveTo(0,r);g.quadraticCurveTo(-r,0,0,-r);g.quadraticCurveTo(r,0,0,r)}
+    g.fill();g.restore()}
+  if(Q.length||rain)requestAnimationFrame(draw);else live=false};
+const canvas=()=>{dpr=Math.min(2,devicePixelRatio||1);cv.width=innerWidth*dpr;cv.height=innerHeight*dpr};
+
+// 倒數
+const goalT=Date.parse('2027-02-28T10:00:00+08:00');
+const tick=()=>{const t=Math.floor((goalT-Date.now())/1000);
+  if(t<=0){$('cnt').textContent=Date.now()<Date.parse('2027-03-01T00:00:00+08:00')?'就是今天！':'謝謝你和我們一起度過這一天';return}
+  const z=n=>String(n).padStart(2,'0');
+  for(const[i,v]of[['cd',Math.floor(t/86400)],['ch',z(Math.floor(t/3600)%24)],['cm',z(Math.floor(t/60)%60)],['cs',z(t%60)]])if($(i).textContent!=v)$(i).textContent=v;
+  setTimeout(tick,1000-Date.now()%1000+5)};
+
+const TT='胡文齊 & 吳宜君 訂婚',PL='台中林酒店 7樓，台中市西屯區朝富路99號',DE='10:00 觀禮儀式（7樓 香港廳）\n11:00-12:00 迎賓\n12:00 午宴開始（7樓 台灣廳）';
+$('gcal').href='https://calendar.google.com/calendar/render?action=TEMPLATE&dates=20270228T020000Z/20270228T063000Z&text='+encodeURIComponent(TT)+'&location='+encodeURIComponent(PL)+'&details='+encodeURIComponent(DE);
+$('ics').onclick=()=>{
+  if(self!==top){$('icsnote').textContent='預覽頁不能下載，正式網站上可以。';return}
+  const x=s=>s.replace(/([,;])/g,'\\$1').replace(/\n/g,'\\n');
+  const c=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Brian Adeline//Engagement//ZH','BEGIN:VEVENT','UID:20270228@brian-adeline.github.io','DTSTAMP:20261231T000000Z','DTSTART:20270228T020000Z','DTEND:20270228T063000Z','SUMMARY:'+x(TT),'LOCATION:'+x(PL),'DESCRIPTION:'+x(DE),'END:VEVENT','END:VCALENDAR'].join('\r\n');
+  const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([c],{type:'text/calendar'}));a.download='brian-adeline.ics';a.click()};
+
+$('nd').textContent=DAYS.toLocaleString('en-US');
+const m=location.hash.match(/^#p([1-8])$/);if(m)cur=goal=+m[1];
+fit();canvas();show();land();tick();addEventListener('resize',()=>{fit();canvas()});
+}
+</script>
+</body>
+</html>
